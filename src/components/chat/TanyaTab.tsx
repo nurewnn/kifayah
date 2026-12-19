@@ -198,32 +198,32 @@ export default function TanyaTab() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl bg-linen border border-stoneLine p-4">
+      <section className="rounded-2xl bg-sage p-4">
         {/* Header row: language toggle aligned right */}
         <div className="flex items-center justify-end">
-          {/* EN | MAL toggle — active language is coloured, inactive is muted */}
-          <div className="flex items-center rounded-full border border-stoneLine overflow-hidden text-xs font-semibold">
+          {/* EN | MAL toggle — active pill is linen/white, inactive is sage-tinted */}
+          <div className="flex items-center rounded-full border border-linen/30 overflow-hidden text-xs font-semibold">
             <button
               type="button"
               onClick={() => uiLang !== 'en' && toggleUiLang()}
               aria-label="Switch to English interface"
               className={`px-3 py-1 transition-colors ${
                 uiLang === 'en'
-                  ? 'bg-sage text-linen'
-                  : 'text-olive hover:text-ink'
+                  ? 'bg-linen text-sage'
+                  : 'text-linen/70 hover:text-linen'
               }`}
             >
               EN
             </button>
-            <span className="text-stoneLine select-none">|</span>
+            <span className="text-linen/30 select-none">|</span>
             <button
               type="button"
               onClick={() => uiLang !== 'bm' && toggleUiLang()}
               aria-label="Tukar ke antara muka Bahasa Melayu"
               className={`px-3 py-1 transition-colors ${
                 uiLang === 'bm'
-                  ? 'bg-sage text-linen'
-                  : 'text-olive hover:text-ink'
+                  ? 'bg-linen text-sage'
+                  : 'text-linen/70 hover:text-linen'
               }`}
             >
               MAL
@@ -231,9 +231,9 @@ export default function TanyaTab() {
           </div>
         </div>
 
-        <h2 className="font-serif text-xl font-semibold text-ink mt-1">{t.title}</h2>
-        <p className="text-xs text-olive mt-1">{t.sources}</p>
-        <p className="text-sm text-ink/70 mt-3">{t.nudge}</p>
+        <h2 className="font-serif text-xl font-semibold text-linen mt-1">{t.title}</h2>
+        <p className="text-xs text-linen/70 mt-1">{t.sources}</p>
+        <p className="text-sm text-linen/80 mt-3">{t.nudge}</p>
       </section>
 
       {/* Message Feed */}
