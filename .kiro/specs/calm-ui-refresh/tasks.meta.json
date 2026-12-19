@@ -1,0 +1,254 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up test tooling (Nureen, `main`)": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943276
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653949526
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653989394
+      }
+    ],
+    "2. Add design tokens (Nureen, `main`)": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943333
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653951404
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653989905
+      }
+    ],
+    "3.1 Create `src/lib/splash-gate.ts` with `shouldShowSplash` and `markSplashShown`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943376
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653994658
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654088531
+      }
+    ],
+    "3.3 Add `EssentialNode` to `src/types.ts` and create `src/lib/essentials.ts` with `deriveEssentials`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943441
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653997317
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654090169
+      }
+    ],
+    "4.1 Create `src/components/shell/SplashScreen.tsx`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943482
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653999958
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654089170
+      }
+    ],
+    "4.2 Create `src/components/shell/BottomNav.tsx`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943522
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654001908
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654090543
+      }
+    ],
+    "4.3 Update `src/app/page.tsx` to use the splash gate, `SplashScreen`, `BottomNav`, the region Chip header, and the `.fade-in` tab wrapper": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943572
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654097700
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654255966
+      }
+    ],
+    "5. Checkpoint: shell merged to `main`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943614
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654261033
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654462094
+      }
+    ],
+    "6.1 Create `src/components/practise/EssentialsCard.tsx`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943652
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654512704
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654559586
+      }
+    ],
+    "6.2 Integrate `EssentialsCard` into `PractiseTab.tsx`": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943717
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654566720
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654914539
+      }
+    ],
+    "7.1 Restyle `src/components/quick-guide/**` with cards, Chips, 16px body text, and the `.fade-in` motion (Jiah, `feat/quick-guide`)": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943759
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654515755
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654560585
+      }
+    ],
+    "7.2 Restyle `src/components/chat/**` with cards, Chips, 16px body text, and the `.fade-in` motion (Ain, `feat/tanya-agent`)": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943797
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654517671
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654561184
+      }
+    ],
+    "9. Final checkpoint": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797653943844
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654919342
+      },
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654974587
+      }
+    ],
+    "3. Implement pure logic": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654090212
+      }
+    ],
+    "4. Build the shell components (Nureen, `main`)": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654256042
+      }
+    ],
+    "7. Apply tokens in the other lanes": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654561231
+      }
+    ],
+    "6. Add the Essentials card to Practise (Sofea, `feat/practise`)": [
+      {
+        "executionId": "15b0b2ad-29ec-4d62-a9d9-c9121cad971c",
+        "chatSessionId": "sess_d78dfc6b-c998-4e16-968a-680cf5696da1",
+        "timestamp": 1797654914601
+      }
+    ]
+  }
+}
