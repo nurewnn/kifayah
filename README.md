@@ -7,7 +7,7 @@
 <p><strong><em>An interactive guide to Islamic funeral preparedness in Selangor, Malaysia</em></strong></p>
 
 <p>
-  <strong>Conf Muslim ’26 Hackathon · Sunway University</strong><br>
+  <strong>Conf Muslim ’26 Hackathon</strong><br>
   <em>Track 2 · Islamic Technology &amp; Gamified Learning</em>
 </p>
 
