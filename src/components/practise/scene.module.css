@@ -54,6 +54,30 @@
   transform: translateY(-1px);
 }
 
+@media (max-width: 480px) {
+  .stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  .sceneSvg { flex: 0 0 100%; }
+  .captionPill {
+    position: static;
+    flex: 1 1 180px;
+    margin-left: 10px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .playBtn {
+    position: static;
+    margin-right: 10px;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+}
+
 /* Smooth calm ambient animations (paused cleanly when data-playing="false") */
 .stage[data-playing='false'] .floatSlow,
 .stage[data-playing='false'] .pulseRing,
