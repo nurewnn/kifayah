@@ -10,7 +10,7 @@
  */
 
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Copy, Loader2, Send } from 'lucide-react';
+import { Check, Copy, Loader2, Send } from 'lucide-react';
 import type { ChatMessage } from '@/types';
 
 /** Local extension of ChatMessage with the API's language field (kept out of src/types.ts). */
@@ -67,8 +67,6 @@ export default function TanyaTab() {
   const [lastMsgLang, setLastMsgLang] = useState<'bm' | 'en'>(uiLang);
   // Track which message id has just been copied (for the flash).
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  // Which assistant message's Agent Trace is expanded.
-  const [openTraceId, setOpenTraceId] = useState<string | null>(null);
 
   const copyText = (id: string, text: string) => {
     navigator.clipboard.writeText(text).then(() => {
@@ -177,19 +175,11 @@ export default function TanyaTab() {
         return;
       }
       flushBullets(`ul-${idx}`);
-      if (/^Mazhab Syafi'i \(Malaysia\)/.test(line)) {
-        nodes.push(
-          <p key={idx} className="text-xs text-olive pt-1">
-            {line}
-          </p>,
-        );
-      } else {
-        nodes.push(
-          <p key={idx} className="whitespace-pre-line">
-            {line}
-          </p>,
-        );
-      }
+      nodes.push(
+        <p key={idx} className="whitespace-pre-line">
+          {line}
+        </p>,
+      );
     });
     flushBullets('ul-end');
 
@@ -198,32 +188,32 @@ export default function TanyaTab() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl bg-sage p-4">
+      <section className="rounded-2xl bg-[#E6D5C1] border border-[#D6C1A8] p-4">
         {/* Header row: language toggle aligned right */}
         <div className="flex items-center justify-end">
-          {/* EN | MAL toggle — active pill is linen/white, inactive is sage-tinted */}
-          <div className="flex items-center rounded-full border border-linen/30 overflow-hidden text-xs font-semibold">
+          {/* EN | MAL toggle — warm nude outline, active = #FFFDF9 pill */}
+          <div className="flex items-center rounded-full border border-[#CDB59A] overflow-hidden text-xs font-semibold">
             <button
               type="button"
               onClick={() => uiLang !== 'en' && toggleUiLang()}
               aria-label="Switch to English interface"
-              className={`px-3 py-1 transition-colors ${
+              className={`min-h-[44px] px-3 py-1 transition-colors ${
                 uiLang === 'en'
-                  ? 'bg-linen text-sage'
-                  : 'text-linen/70 hover:text-linen'
+                  ? 'bg-[#FFFDF9] text-[#1A2421] font-semibold'
+                  : 'bg-transparent text-[#5E5345] hover:text-[#1A2421]'
               }`}
             >
               EN
             </button>
-            <span className="text-linen/30 select-none">|</span>
+            <span className="text-[#CDB59A] select-none">|</span>
             <button
               type="button"
               onClick={() => uiLang !== 'bm' && toggleUiLang()}
               aria-label="Tukar ke antara muka Bahasa Melayu"
-              className={`px-3 py-1 transition-colors ${
+              className={`min-h-[44px] px-3 py-1 transition-colors ${
                 uiLang === 'bm'
-                  ? 'bg-linen text-sage'
-                  : 'text-linen/70 hover:text-linen'
+                  ? 'bg-[#FFFDF9] text-[#1A2421] font-semibold'
+                  : 'bg-transparent text-[#5E5345] hover:text-[#1A2421]'
               }`}
             >
               MAL
@@ -231,9 +221,9 @@ export default function TanyaTab() {
           </div>
         </div>
 
-        <h2 className="font-serif text-xl font-semibold text-linen mt-1">{t.title}</h2>
-        <p className="text-xs text-linen/70 mt-1">{t.sources}</p>
-        <p className="text-sm text-linen/80 mt-3">{t.nudge}</p>
+        <h2 className="font-serif text-xl font-semibold text-[#1A2421] mt-1">{t.title}</h2>
+        <p className="text-xs text-[#5E5345] mt-1">{t.sources}</p>
+        <p className="text-sm text-[#5E5345] mt-3">{t.nudge}</p>
       </section>
 
       {/* Message Feed */}
@@ -247,39 +237,6 @@ export default function TanyaTab() {
                   : 'bg-linen border border-stoneLine text-ink mr-2 space-y-2.5 text-base'
               }`}
             >
-              {/* Collapsible Agent Verification Trace */}
-              {m.role === 'assistant' && m.trace && m.trace.length > 0 && (
-                <div className="rounded-xl bg-parchment border border-stoneLine/80">
-                  <button
-                    type="button"
-                    onClick={() => setOpenTraceId(openTraceId === m.id ? null : m.id)}
-                    aria-label={uiLang === 'bm' ? 'Buka jejak agen' : 'Toggle agent trace'}
-                    className="w-full min-h-[44px] px-3 py-2 flex items-center justify-between font-mono text-[11px] text-sage font-semibold"
-                  >
-                    <span>
-                      Agent Trace · {m.trace.length} langkah · {m.engine ?? 'verified-fallback'}
-                    </span>
-                    {openTraceId === m.id ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                  {openTraceId === m.id && (
-                    <ol className="px-3 pb-2.5 space-y-1 border-t border-stoneLine/60 pt-2 font-mono text-[11px] text-olive">
-                      {m.trace.map((tr, i) => (
-                        <li key={i}>
-                          <span className="text-ink font-semibold">
-                            {i + 1}. {tr.step}:
-                          </span>{' '}
-                          {tr.detail}
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                </div>
-              )}
-
               {/* Answer / question text */}
               {renderAnswer(m.text)}
 
