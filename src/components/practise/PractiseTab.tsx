@@ -17,6 +17,8 @@ import {
   PackageCheck,
   RotateCcw,
 } from 'lucide-react';
+import { deriveEssentials } from '@/lib/essentials';
+import EssentialsCard from './EssentialsCard';
 import LearningModule from './LearningModule';
 import translations from './practiseCopy.json';
 import rawData from '@/data/scenarios.selangor.json';
@@ -282,6 +284,7 @@ export default function PractiseTab() {
         </p>
       </section>
 
+<EssentialsCard status="ready" nodes={deriveEssentials(scenarios)} onOpen={handleSelectScenario} onRetry={() => {}} />
       {/* 3 Scenario Pills */}
       <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
         {scenarios.map((s) => {
@@ -626,4 +629,5 @@ export default function PractiseTab() {
     </div>
   );
 }
+
 

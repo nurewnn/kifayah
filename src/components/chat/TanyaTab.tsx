@@ -86,24 +86,24 @@ export default function TanyaTab() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl bg-linen border border-stoneLine p-4">
-        <div className="flex items-center gap-2 text-sage font-mono text-xs font-semibold uppercase">
+      <section className="rounded-card bg-linen border border-stoneLine shadow-soft p-4">
+        <div className="flex items-center gap-2 text-sage font-mono text-sm font-semibold uppercase">
           <Sparkles className="w-4 h-4" />
           Clarifying Agentic RAG · Zero Hallucinated Fiqh
         </div>
         <h2 className="font-serif text-xl font-semibold text-ink mt-1">Tanya Kifayah</h2>
-        <p className="text-xs text-olive mt-1">
+        <p className="text-base text-olive mt-1">
           Retrieves strictly from verified Malaysian sources (JPN, PDRM, KKM, JAIS, Pejabat Mufti WP).
         </p>
 
         {/* Quick Starter Prompts */}
-        <div className="flex flex-wrap gap-1.5 mt-3">
+        <div className="flex flex-wrap gap-2 mt-3">
           {STARTER_QUESTIONS.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => sendMessage(q)}
-              className="text-left text-xs px-3 py-1.5 rounded-full bg-parchment border border-stoneLine text-ink hover:border-sage transition-colors"
+              className="text-left text-sm min-h-[44px] px-4 py-2 rounded-pill bg-parchment border border-stoneLine text-ink hover:border-sage transition-colors duration-calm"
             >
               {q}
             </button>
@@ -116,19 +116,19 @@ export default function TanyaTab() {
         {messages.map((m) => (
           <div
             key={m.id}
-            className={`rounded-2xl p-3.5 text-sm leading-relaxed ${
+            className={`fade-in rounded-card shadow-soft p-4 text-base leading-relaxed ${
               m.role === 'user'
                 ? 'bg-sage text-linen ml-8'
-                : 'bg-linen border border-stoneLine text-ink mr-2 space-y-2.5'
+                : 'bg-linen border border-stoneLine text-ink mr-2 space-y-3'
             }`}
           >
             {/* Collapsible Agent Verification Trace */}
             {m.trace && m.trace.length > 0 && (
-              <div className="rounded-xl bg-parchment border border-stoneLine/80 text-xs">
+              <div className="rounded-2xl bg-parchment border border-stoneLine/80 text-sm">
                 <button
                   type="button"
                   onClick={() => setOpenTraceId(openTraceId === m.id ? null : m.id)}
-                  className="w-full px-3 py-2 flex items-center justify-between font-mono text-[11px] text-sage font-semibold"
+                  className="w-full min-h-[44px] px-3 py-2 flex items-center justify-between font-mono text-sm text-sage font-semibold rounded-2xl"
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5" />
@@ -141,7 +141,7 @@ export default function TanyaTab() {
                   )}
                 </button>
                 {openTraceId === m.id && (
-                  <ol className="px-3 pb-2.5 space-y-1 border-t border-stoneLine/60 pt-2 font-mono text-[11px] text-olive">
+                  <ol className="px-3 pb-3 space-y-1 border-t border-stoneLine/60 pt-2 font-mono text-sm text-olive">
                     {m.trace.map((t, i) => (
                       <li key={i}>
                         <span className="text-ink font-semibold">{i + 1}. {t.step}:</span>{' '}
@@ -163,7 +163,7 @@ export default function TanyaTab() {
                     key={chip}
                     type="button"
                     onClick={() => sendMessage(chip)}
-                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-sage-soft border border-sage/30 text-sage text-xs font-semibold hover:bg-sage hover:text-linen transition-colors"
+                    className="min-h-[44px] px-4 py-2 rounded-pill bg-sage-soft border border-sage/30 text-sage text-sm font-semibold hover:bg-sage hover:text-linen transition-colors duration-calm"
                   >
                     {chip}
                   </button>
@@ -177,7 +177,7 @@ export default function TanyaTab() {
                 {m.citations.map((c, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center px-2.5 py-1 rounded-full bg-brass-soft border border-brass/30 font-mono text-[11px] text-ink"
+                    className="inline-flex items-center px-3 py-1 rounded-pill bg-brass-soft border border-brass/30 font-mono text-sm text-ink"
                   >
                     {c.source} · {c.sourceRef}
                   </span>
@@ -188,7 +188,7 @@ export default function TanyaTab() {
         ))}
 
         {loading && (
-          <div className="rounded-2xl bg-linen border border-stoneLine p-3.5 text-xs font-mono text-olive flex items-center gap-2">
+          <div className="rounded-card bg-linen border border-stoneLine shadow-soft p-4 text-sm font-mono text-olive flex items-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin text-sage" />
             Running Agentic Verification (classify → retrieve MY sources → ground)...
           </div>
@@ -209,13 +209,13 @@ export default function TanyaTab() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask in BM or English..."
           aria-label="Ask Tanya Kifayah"
-          className="flex-1 min-h-[48px] rounded-xl bg-linen border border-stoneLine px-3.5 text-sm text-ink placeholder:text-olive/70 focus:outline-none focus:border-sage"
+          className="flex-1 min-h-[48px] rounded-pill bg-linen border border-stoneLine px-4 text-base text-ink placeholder:text-olive/70 focus:outline-none focus:border-sage"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
           aria-label="Send question"
-          className="min-h-[48px] min-w-[48px] rounded-xl bg-sage text-linen flex items-center justify-center disabled:opacity-50"
+          className="min-h-[48px] min-w-[48px] rounded-pill bg-sage text-linen flex items-center justify-center disabled:opacity-50"
         >
           <Send className="w-4 h-4" />
         </button>
