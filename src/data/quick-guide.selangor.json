@@ -129,5 +129,114 @@
       "sourceRef": "Post-mortem in fire cases & Federal Territory Mufti guidance on badly burned bodies",
       "reviewedBy": "Verified against Ministry of Health & Federal Territory Mufti Office"
     }
-  ]
+  ],
+  "translations": {
+    "ms": {
+      "natural-home": {
+        "title": "Kematian Biasa di Rumah",
+        "leadAgency": "Polis → Masjid kariah → Jabatan Pendaftaran Negara (JPN)",
+        "purificationRule": "Mandi jenazah biasa dengan air dan kafan. Ahli keluarga digalakkan membantu pasukan masjid.",
+        "documentsToPack": [
+          "MyKad si mati",
+          "MyKad anda + 1 salinan",
+          "Buku rawatan atau rekod hospital si mati",
+          "Surat doktor yang mengesahkan kematian",
+          "Permit mengubur (Borang JPN.LM02) daripada polis. Simpan salinan biru"
+        ],
+        "actionSteps": [
+          {
+            "phase": "1. Sahkan & Lapor (Jam Pertama)",
+            "items": [
+              "Hubungi 999 atau klinik. Doktor akan mengesahkan kematian dan memberi surat.",
+              "Jika kematian berlaku secara mengejut, polis mungkin meminta bedah siasat.",
+              "Pergi ke balai polis. Bawa surat doktor, kedua-dua MyKad dan rekod perubatan.",
+              "Dapatkan permit mengubur (Borang JPN.LM02). Simpan salinan biru."
+            ]
+          },
+          {
+            "phase": "2. Masjid & Pengebumian",
+            "items": [
+              "Hubungi masjid kariah anda. Sediakan permit mengubur.",
+              "Uruskan mandi, kafan dan solat jenazah. Ahli keluarga sama jantina boleh membantu.",
+              "Di tanah perkuburan, serahkan salinan permit mengubur kepada penjaga kubur."
+            ]
+          },
+          {
+            "phase": "3. Daftar Kematian (Dalam 7 Hari)",
+            "items": [
+              "Pergi ke mana-mana pejabat JPN dengan salinan biru dan kedua-dua MyKad. Dapatkan sijil kematian secara percuma."
+            ]
+          }
+        ]
+      },
+      "infectious-covid": {
+        "title": "Penyakit Berjangkit",
+        "leadAgency": "Hospital & Kementerian Kesihatan (KKM) → JPN",
+        "purificationRule": "Tiada mandi dengan air. Tayammum dilakukan di atas beg jenazah yang dimeterai. Jangan buka beg atau keranda.",
+        "documentsToPack": [
+          "MyKad si mati + rekod hospital",
+          "MyKad anda",
+          "Surat kematian hospital + permit mengubur (Borang JPN.LM02). Hospital memberi dokumen ini, jadi anda tidak perlu ke balai polis"
+        ],
+        "actionSteps": [
+          {
+            "phase": "1. Di Hospital",
+            "items": [
+              "Ikut peraturan hospital. Jangan minta membawa jenazah pulang untuk dimandikan.",
+              "Kakitangan hospital terlatih akan melakukan tayammum di atas beg jenazah.",
+              "Jangan buka beg jenazah atau keranda yang dimeterai."
+            ]
+          },
+          {
+            "phase": "2. Solat Jenazah & Pengebumian",
+            "items": [
+              "Uruskan pengangkutan ke tanah perkuburan dengan bilik mayat hospital.",
+              "Lakukan solat jenazah. Keluarga yang jauh boleh solat jenazah ghaib."
+            ]
+          },
+          {
+            "phase": "3. Daftar Kematian (Dalam 7 Hari)",
+            "items": [
+              "Tanya hospital sama ada kematian sudah didaftarkan. Jika belum, bawa salinan biru dan MyKad ke JPN untuk mendapatkan sijil kematian."
+            ]
+          }
+        ]
+      },
+      "fire-rentung": {
+        "title": "Kematian Akibat Kebakaran",
+        "leadAgency": "Bomba & Polis → Unit Forensik Hospital → Masjid kariah → JPN",
+        "purificationRule": "Tayammum menggantikan mandi jika kesan terbakar yang teruk boleh menyebabkan kulit tertanggal (sahkan dengan ustaz).",
+        "documentsToPack": [
+          "MyKad si mati (jika dijumpai), atau sijil kelahiran atau sijil nikah",
+          "MyKad ahli keluarga terdekat, untuk ujian DNA",
+          "Laporan polis + nombor telefon pegawai penyiasat",
+          "Borang pelepasan forensik + permit mengubur (diberi selepas bedah siasat dan padanan DNA)"
+        ],
+        "actionSteps": [
+          {
+            "phase": "1. Selepas Kebakaran",
+            "items": [
+              "Bomba dan polis akan membawa jenazah ke unit forensik hospital.",
+              "Pilih seorang ahli keluarga untuk berhubung dengan pegawai penyiasat polis."
+            ]
+          },
+          {
+            "phase": "2. Kenal Pasti Jenazah",
+            "items": [
+              "Berikan sampel DNA ahli keluarga terdekat apabila diminta.",
+              "Maklumkan masjid bahawa proses ini mungkin mengambil masa beberapa hari (bedah siasat + ujian DNA). Ini perkara biasa."
+            ]
+          },
+          {
+            "phase": "3. Tuntut, Kebumi & Daftar",
+            "items": [
+              "Tuntut jenazah di unit forensik setelah polis dan pasukan forensik memberi kebenaran.",
+              "Tanya pegawai agama hospital sama ada jenazah dimandikan atau ditayammumkan.",
+              "Lakukan solat jenazah dan pengebumian. Kemudian daftar kematian di JPN."
+            ]
+          }
+        ]
+      }
+    }
+  }
 }

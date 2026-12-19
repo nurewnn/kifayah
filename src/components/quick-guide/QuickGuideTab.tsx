@@ -33,22 +33,26 @@ import type { CaseCategory, QuickGuideCase } from '@/types';
 import NearbyPlaces from './NearbyPlaces';
 
 const guides = rawGuide.guides as QuickGuideCase[];
+type GuideText = Pick<QuickGuideCase, 'title' | 'leadAgency' | 'purificationRule' | 'documentsToPack' | 'actionSteps'>;
+const msGuides = rawGuide.translations.ms as Record<CaseCategory, GuideText>;
 const STORAGE_KEY = 'kifayah_quick_guide_ticks_v1';
 const CONTACT_KEY = 'kifayah_quick_guide_contact_v1';
+const LANG_KEY = 'kifayah_quick_guide_lang_v1';
+type Lang = 'en' | 'ms';
 
-const CASE_META: Record<CaseCategory, { label: string; icon: typeof Home }> = {
-  'natural-home': { label: 'At home', icon: Home },
-  'infectious-covid': { label: 'Infectious', icon: Stethoscope },
-  'fire-rentung': { label: 'Fire', icon: Flame },
+const CASE_META: Record<CaseCategory, { label: string; msLabel: string; icon: typeof Home }> = {
+  'natural-home': { label: 'At home', msLabel: 'Di rumah', icon: Home },
+  'infectious-covid': { label: 'Infectious', msLabel: 'Berjangkit', icon: Stethoscope },
+  'fire-rentung': { label: 'Fire', msLabel: 'Kebakaran', icon: Flame },
 };
 
 // Malaysia has no separate death hotline: MyGOV says to call 999 to have a death at home
 // confirmed (999 connects to the ambulance, police and fire services). A hospital death is
 // confirmed by the hospital, so no call button is shown for it.
-const CALL_LABEL: Record<CaseCategory, string | null> = {
-  'natural-home': 'Death at home? Call 999 to have it confirmed',
+const CALL_LABEL: Record<CaseCategory, { en: string; ms: string } | null> = {
+  'natural-home': { en: 'Death at home? Call 999 to have it confirmed', ms: 'Kematian di rumah? Hubungi 999 untuk pengesahan' },
   'infectious-covid': null,
-  'fire-rentung': 'Fire? Call 999 for Fire and Rescue and the police',
+  'fire-rentung': { en: 'Fire? Call 999 for Fire and Rescue and the police', ms: 'Kebakaran? Hubungi 999 untuk Bomba dan polis' },
 };
 
 /* ---------- Document thumbnails (plain inline SVG, no imagery of the deceased) ---------- */
@@ -142,6 +146,17 @@ export default function QuickGuideTab() {
   const [view, setView] = useState<'checklist' | 'guide'>('checklist');
   const [guideIdx, setGuideIdx] = useState<Record<string, number>>({});
   const [toast, setToast] = useState<string | null>(null);
+  const [lang, setLang] = useState<Lang>('en');
+  const ms = lang === 'ms';
+  const t = (en: string, my: string) => (ms ? my : en);
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     try {
@@ -149,17 +164,22 @@ export default function QuickGuideTab() {
       if (saved) setChecked(JSON.parse(saved));
       const savedContact = localStorage.getItem(CONTACT_KEY);
       if (savedContact) setContact(JSON.parse(savedContact));
+      if (localStorage.getItem(LANG_KEY) === 'ms') setLang('ms');
     } catch {
       // Ignore storage errors in private browsing
     }
   }, []);
 
-  const guide = guides.find((g) => g.id === selectedId) ?? guides[0];
+  // Tick keys always come from the English text, so ticks stay when the language changes.
+  const baseGuide = guides.find((g) => g.id === selectedId) ?? guides[0];
+  const guide: QuickGuideCase = ms ? { ...baseGuide, ...msGuides[baseGuide.id] } : baseGuide;
   const agencies = guide.leadAgency.split(/\s*→\s*/).filter(Boolean);
+  const docKey = (i: number) => `${baseGuide.id}:doc:${baseGuide.documentsToPack[i]}`;
+  const stepKey = (pi: number, ii: number) => `${baseGuide.id}:step:${baseGuide.actionSteps[pi].items[ii]}`;
 
   // Progress, derived from the checked keys (no extra stored state).
-  const docKeys = guide.documentsToPack.map((d) => `${guide.id}:doc:${d}`);
-  const phaseKeys = guide.actionSteps.map((p) => p.items.map((i) => `${guide.id}:step:${i}`));
+  const docKeys = guide.documentsToPack.map((_, i) => docKey(i));
+  const phaseKeys = guide.actionSteps.map((p, pi) => p.items.map((_, ii) => stepKey(pi, ii)));
   const allKeys = [...docKeys, ...phaseKeys.flat()];
   const doneCount = allKeys.filter((k) => checked[k]).length;
   const percent = allKeys.length ? Math.round((doneCount / allKeys.length) * 100) : 0;
@@ -199,9 +219,9 @@ export default function QuickGuideTab() {
       }
       const phaseIdx = phaseKeys.findIndex((keys) => keys.includes(key));
       if (phaseIdx >= 0 && phaseKeys[phaseIdx].every((k) => next[k])) {
-        showToast(`Stage complete: ${guide.actionSteps[phaseIdx].phase.replace(/^\d+\.\s*/, '')}`);
+        showToast(`${t('Stage complete', 'Peringkat selesai')}: ${guide.actionSteps[phaseIdx].phase.replace(/^\d+\.\s*/, '')}`);
       } else if (docKeys.includes(key) && docKeys.every((k) => next[k])) {
-        showToast('All documents ready');
+        showToast(t('All documents ready', 'Semua dokumen sedia'));
       }
     }
   };
@@ -210,13 +230,13 @@ export default function QuickGuideTab() {
 
   // "Guide me" mode: one card at a time (documents first, then each step).
   const cards = [
-    { kind: 'docs' as const, label: 'Before you go', text: 'Gather these documents' },
-    ...guide.actionSteps.flatMap((phase) =>
-      phase.items.map((item) => ({
+    { kind: 'docs' as const, label: t('Before you go', 'Sebelum pergi'), text: t('Gather these documents', 'Kumpulkan dokumen ini') },
+    ...guide.actionSteps.flatMap((phase, pi) =>
+      phase.items.map((item, ii) => ({
         kind: 'step' as const,
         label: phase.phase.replace(/^\d+\.\s*/, ''),
         text: item,
-        key: `${guide.id}:step:${item}`,
+        key: stepKey(pi, ii),
       })),
     ),
   ];
@@ -266,25 +286,25 @@ export default function QuickGuideTab() {
   // WhatsApp message: bold headings, one item per line, ticks reflect progress.
   const buildChecklistText = () =>
     [
-      '*KIFAYAH · Quick Guide*',
+      `*KIFAYAH · ${t('Quick Guide', 'Panduan Pantas')}*`,
       `*${guide.title}* (Selangor)`,
       '',
-      '*Who to contact*',
+      `*${t('Who to contact', 'Siapa perlu dihubungi')}*`,
       agencies.join(' → '),
-      ...(contactLine ? [`Mosque contact: ${contactLine}`] : []),
+      ...(contactLine ? [`${t('Mosque contact', 'Hubungan masjid')}: ${contactLine}`] : []),
       '',
-      '*Purification*',
+      `*${t('Washing the body', 'Mandi jenazah')}*`,
       guide.purificationRule,
       '',
-      `*Documents to pack* (${docsDone}/${docKeys.length})`,
-      ...guide.documentsToPack.map((d) => `${mark(`${guide.id}:doc:${d}`)} ${d}`),
+      `*${t('Documents to pack', 'Dokumen untuk dibawa')}* (${docsDone}/${docKeys.length})`,
+      ...guide.documentsToPack.map((d, i) => `${mark(docKey(i))} ${d}`),
       '',
-      ...guide.actionSteps.flatMap((phase) => [
+      ...guide.actionSteps.flatMap((phase, pi) => [
         `*${phase.phase}*`,
-        ...phase.items.map((i) => `${mark(`${guide.id}:step:${i}`)} ${i}`),
+        ...phase.items.map((i, ii) => `${mark(stepKey(pi, ii))} ${i}`),
         '',
       ]),
-      `Progress: ${doneCount}/${allKeys.length} (${percent}%)`,
+      `${t('Progress', 'Kemajuan')}: ${doneCount}/${allKeys.length} (${percent}%)`,
     ].join('\n');
 
   const handleCopyWhatsApp = async () => {
@@ -317,7 +337,7 @@ export default function QuickGuideTab() {
   // Save as PDF: prints from a hidden iframe; the user picks "Save as PDF" in the dialog.
   const handleSavePdf = () => {
     const box = (key: string) => (checked[key] ? '<span class="bx on">&#10003;</span>' : '<span class="bx"></span>');
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Kifayah Quick Guide - ${escHtml(guide.title)}</title>
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Kifayah ${t('Quick Guide', 'Panduan Pantas')} - ${escHtml(guide.title)}</title>
 <style>
 @page{size:A4;margin:14mm}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -333,15 +353,15 @@ li{display:flex;gap:10px;align-items:flex-start;margin:6px 0;break-inside:avoid}
 .bx{flex:none;width:16px;height:16px;border:1.5px solid #56645F;border-radius:4px;margin-top:3px;text-align:center;font:700 12px/14px Arial}
 .bx.on{background:#1E4D3B;border-color:#1E4D3B;color:#fff}
 </style></head><body>
-<div class="hd"><small>Kifayah &middot; Quick Guide</small><h1>${escHtml(guide.title)}</h1><p>Selangor &middot; ${escHtml(agencies.join(' → '))}</p></div>
-<div class="note"><b>Purification:</b> ${escHtml(guide.purificationRule)}</div>
-<h2>Documents to pack (${docsDone}/${docKeys.length})</h2>
-<ul>${guide.documentsToPack.map((d) => `<li>${box(`${guide.id}:doc:${d}`)}<span>${escHtml(d)}</span></li>`).join('')}</ul>
+<div class="hd"><small>Kifayah &middot; ${t('Quick Guide', 'Panduan Pantas')}</small><h1>${escHtml(guide.title)}</h1><p>Selangor &middot; ${escHtml(agencies.join(' → '))}</p></div>
+<div class="note"><b>${t('Washing the body', 'Mandi jenazah')}:</b> ${escHtml(guide.purificationRule)}</div>
+<h2>${t('Documents to pack', 'Dokumen untuk dibawa')} (${docsDone}/${docKeys.length})</h2>
+<ul>${guide.documentsToPack.map((d, i) => `<li>${box(docKey(i))}<span>${escHtml(d)}</span></li>`).join('')}</ul>
 ${guide.actionSteps
   .map(
-    (p) =>
+    (p, pi) =>
       `<h2>${escHtml(p.phase)}</h2><ul>${p.items
-        .map((i) => `<li>${box(`${guide.id}:step:${i}`)}<span>${escHtml(i)}</span></li>`)
+        .map((i, ii) => `<li>${box(stepKey(pi, ii))}<span>${escHtml(i)}</span></li>`)
         .join('')}</ul>`,
   )
   .join('')}
@@ -360,21 +380,36 @@ ${guide.actionSteps
   const ringStyle = { strokeDasharray: `${percent} 100` };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" lang={lang}>
+      {/* LANGUAGE (same style as the Practise tab) */}
+      <div role="group" aria-label={t('Language', 'Bahasa')} className="flex gap-2">
+        {(['en', 'ms'] as const).map((value) => (
+          <button
+            type="button"
+            key={value}
+            lang={value}
+            aria-pressed={lang === value}
+            onClick={() => changeLang(value)}
+            className={`rounded-xl border px-4 py-2 min-h-[44px] ${lang === value ? 'bg-sage text-linen' : 'bg-linen text-ink'}`}
+          >
+            {value === 'ms' ? 'Bahasa Melayu' : 'English'}
+          </button>
+        ))}
+      </div>
       <style>{'@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
       {/* HERO: situation + progress */}
       <section className="rounded-3xl bg-sage text-linen p-5 space-y-4 shadow-sm" aria-live="polite">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-xs uppercase tracking-wider text-brass-soft/80">
-              Action Companion
+              {t('Action Companion', 'Teman Tindakan')}
             </p>
             <h2 className="font-serif text-2xl font-semibold leading-tight mt-1">{guide.title}</h2>
             <p className="inline-flex items-center gap-1 mt-2 text-sm text-linen/80">
               <MapPin className="w-4 h-4" /> Selangor
             </p>
             <p className="mt-2 text-base text-linen/90 leading-snug">
-              Take a breath. Follow the steps in order and tick them off as you go.
+              {t('Take a breath. Follow the steps in order and tick them off as you go.', 'Tarik nafas. Ikut langkah mengikut turutan dan tandakan setiap satu.')}
             </p>
           </div>
           <div className="relative w-[72px] h-[72px] shrink-0">
@@ -405,11 +440,11 @@ ${guide.actionSteps
             className="w-full min-h-[48px] rounded-xl bg-terracotta text-linen text-base font-semibold flex items-center justify-center gap-2 px-3 text-center leading-tight hover:opacity-90 motion-safe:transition-opacity"
           >
             <Phone className="w-5 h-5 shrink-0" />
-            {CALL_LABEL[guide.id]}
+            {ms ? CALL_LABEL[guide.id]?.ms : CALL_LABEL[guide.id]?.en}
           </a>
         )}
 
-        <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Situation">
+        <div className="grid grid-cols-3 gap-2" role="tablist" aria-label={t('Situation', 'Situasi')}>
           {guides.map((g) => {
             const active = g.id === guide.id;
             const meta = CASE_META[g.id];
@@ -428,7 +463,7 @@ ${guide.actionSteps
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                {meta.label}
+                {ms ? meta.msLabel : meta.label}
               </button>
             );
           })}
@@ -437,16 +472,16 @@ ${guide.actionSteps
         <div className="flex items-center justify-between gap-3 text-base">
           <p className="leading-snug">
             {allDone
-              ? 'All ticked. May Allah ease this for your family.'
-              : `${doneCount} of ${allKeys.length} done${
-                  currentPhaseIdx >= 0 ? ` · Next: ${guide.actionSteps[currentPhaseIdx].phase}` : ''
+              ? t('All ticked. May Allah ease this for your family.', 'Semua sudah ditanda. Semoga Allah permudahkan urusan keluarga anda.')
+              : `${doneCount} ${t('of', 'daripada')} ${allKeys.length} ${t('done', 'selesai')}${
+                  currentPhaseIdx >= 0 ? ` · ${t('Next', 'Seterusnya')}: ${guide.actionSteps[currentPhaseIdx].phase}` : ''
                 }`}
           </p>
           {doneCount > 0 && (
             <button
               type="button"
               onClick={resetProgress}
-              aria-label="Reset progress for this situation"
+              aria-label={t('Reset progress for this situation', 'Set semula kemajuan situasi ini')}
               className="min-w-[44px] min-h-[44px] rounded-xl bg-sage-dark/60 flex items-center justify-center hover:bg-sage-dark motion-safe:transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
@@ -458,9 +493,9 @@ ${guide.actionSteps
       {/* WHO TO CALL: route chips */}
       <section className="rounded-2xl bg-linen border border-stoneLine p-4 space-y-3">
         <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brass font-semibold">
-          <Landmark className="w-4 h-4" /> Who to contact, in order
+          <Landmark className="w-4 h-4" /> {t('Who to contact, in order', 'Siapa perlu dihubungi, ikut turutan')}
         </h3>
-        <p className="text-sm text-olive -mt-1">Tap each one once you have contacted them.</p>
+        <p className="text-sm text-olive -mt-1">{t('Tap each one once you have contacted them.', 'Tekan setiap satu selepas anda menghubungi mereka.')}</p>
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
           {agencies.map((a, i) => (
             <Fragment key={`${a}-${i}`}>
@@ -500,10 +535,10 @@ ${guide.actionSteps
       </section>
 
       {/* VIEW TOGGLE */}
-      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-parchment border border-stoneLine p-1" role="tablist" aria-label="View">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-parchment border border-stoneLine p-1" role="tablist" aria-label={t('View', 'Paparan')}>
         {([
-          { id: 'checklist', label: 'Full checklist', icon: ListChecks },
-          { id: 'guide', label: 'Guide me', icon: Footprints },
+          { id: 'checklist', label: t('Full checklist', 'Senarai penuh'), icon: ListChecks },
+          { id: 'guide', label: t('Guide me', 'Bimbing saya'), icon: Footprints },
         ] as const).map((v) => {
           const Icon = v.icon;
           const active = view === v.id;
@@ -529,11 +564,11 @@ ${guide.actionSteps
         <section className="rounded-3xl bg-linen border-2 border-brass/60 p-5 space-y-4 shadow-sm" aria-live="polite">
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono text-xs uppercase tracking-wider text-brass font-semibold">
-              Card {cardIdx + 1} of {cards.length} · {card.label}
+              {t('Card', 'Kad')} {cardIdx + 1} {t('of', 'daripada')} {cards.length} · {card.label}
             </p>
             {cardDone(cardIdx) && (
               <span className="inline-flex items-center gap-1 rounded-full bg-sage-soft text-sage text-sm font-semibold px-2 py-0.5">
-                <Check className="w-4 h-4" /> Done
+                <Check className="w-4 h-4" /> {t('Done', 'Selesai')}
               </span>
             )}
           </div>
@@ -544,8 +579,8 @@ ${guide.actionSteps
 
           {card.kind === 'docs' && (
             <ul className="space-y-1.5">
-              {guide.documentsToPack.map((doc) => {
-                const key = `${guide.id}:doc:${doc}`;
+              {guide.documentsToPack.map((doc, di) => {
+                const key = docKey(di);
                 const isDone = !!checked[key];
                 return (
                   <li key={doc}>
@@ -577,7 +612,7 @@ ${guide.actionSteps
               type="button"
               onClick={() => goCard(cardIdx - 1)}
               disabled={cardIdx === 0}
-              aria-label="Previous card"
+              aria-label={t('Previous card', 'Kad sebelum')}
               className="min-w-[48px] min-h-[52px] rounded-xl border border-stoneLine bg-parchment text-ink flex items-center justify-center disabled:opacity-40"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -588,21 +623,21 @@ ${guide.actionSteps
               className="flex-1 min-h-[52px] rounded-xl bg-sage text-linen text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-dark motion-safe:transition-colors"
             >
               {card.kind === 'docs'
-                ? 'Next step'
+                ? t('Next step', 'Langkah seterusnya')
                 : cardIdx === cards.length - 1
-                  ? 'Mark done'
-                  : 'Done, next step'}
+                  ? t('Mark done', 'Tanda selesai')
+                  : t('Done, next step', 'Selesai, seterusnya')}
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-1.5" aria-label="Jump to a card">
+          <div className="flex flex-wrap justify-center gap-1.5" aria-label={t('Jump to a card', 'Pergi ke kad')}>
             {cards.map((c, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => goCard(i)}
-                aria-label={`Card ${i + 1}: ${c.text}`}
+                aria-label={`${t('Card', 'Kad')} ${i + 1}: ${c.text}`}
                 aria-current={i === cardIdx}
                 className="w-6 h-6 flex items-center justify-center"
               >
@@ -622,14 +657,14 @@ ${guide.actionSteps
       {/* DOCUMENTS: thumbnail cards */}
       <section className="space-y-3">
         <div className="flex items-baseline justify-between px-1">
-          <h3 className="font-serif text-xl font-semibold text-ink">Documents to pack</h3>
+          <h3 className="font-serif text-xl font-semibold text-ink">{t('Documents to pack', 'Dokumen untuk dibawa')}</h3>
           <span className="font-mono text-sm text-olive">
             {docsDone}/{docKeys.length}
           </span>
         </div>
         <ul className="space-y-2">
-          {guide.documentsToPack.map((doc) => {
-            const key = `${guide.id}:doc:${doc}`;
+          {guide.documentsToPack.map((doc, di) => {
+            const key = docKey(di);
             const isDone = !!checked[key];
             return (
               <li key={doc}>
@@ -646,7 +681,7 @@ ${guide.actionSteps
                       isDone ? 'bg-linen' : 'bg-parchment'
                     }`}
                   >
-                    <DocThumb kind={docKind(doc)} />
+                    <DocThumb kind={docKind(baseGuide.documentsToPack[di])} />
                     {isDone && (
                       <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-sage text-linen flex items-center justify-center">
                         <Check className="w-4 h-4" />
@@ -665,7 +700,7 @@ ${guide.actionSteps
 
       {/* TIMELINE */}
       <section className="space-y-3">
-        <h3 className="font-serif text-xl font-semibold text-ink px-1">Step by step</h3>
+        <h3 className="font-serif text-xl font-semibold text-ink px-1">{t('Step by step', 'Langkah demi langkah')}</h3>
         <ol className="relative space-y-3">
           {guide.actionSteps.map((phase, idx) => {
             const keys = phaseKeys[idx];
@@ -711,8 +746,8 @@ ${guide.actionSteps
                         {phase.phase.replace(/^\d+\.\s*/, '')}
                       </span>
                       <span className="block font-mono text-xs text-olive mt-0.5">
-                        {complete ? 'Complete' : `${done}/${keys.length} done`}
-                        {isCurrent ? ' · Current' : ''}
+                        {complete ? t('Complete', 'Selesai') : `${done}/${keys.length} ${t('done', 'selesai')}`}
+                        {isCurrent ? ` · ${t('Current', 'Semasa')}` : ''}
                       </span>
                     </span>
                     <ChevronDown
@@ -723,8 +758,8 @@ ${guide.actionSteps
                   </button>
                   {open && (
                     <ul className="px-2.5 pb-3 space-y-1">
-                      {phase.items.map((item) => {
-                        const key = `${guide.id}:step:${item}`;
+                      {phase.items.map((item, ii) => {
+                        const key = stepKey(idx, ii);
                         const isDone = !!checked[key];
                         return (
                           <li key={item}>
@@ -764,15 +799,15 @@ ${guide.actionSteps
       {/* KARIAH CONTACT: saved on this device only */}
       <section className="rounded-2xl bg-linen border border-stoneLine p-4 space-y-3">
         <div>
-          <h3 className="font-serif text-xl font-semibold text-ink">Your local mosque contact</h3>
-          <p className="text-base text-olive mt-0.5">Save it now, while it is calm. Kept on this device only.</p>
+          <h3 className="font-serif text-xl font-semibold text-ink">{t('Your local mosque contact', 'Hubungan masjid kariah anda')}</h3>
+          <p className="text-base text-olive mt-0.5">{t('Save it now, while it is calm. Kept on this device only.', 'Simpan sekarang, ketika keadaan tenang. Disimpan dalam peranti ini sahaja.')}</p>
         </div>
         <input
           type="text"
           value={contact.name}
           onChange={(e) => updateContact('name', e.target.value)}
-          placeholder="Name or mosque, e.g. Al-Falah Mosque committee"
-          aria-label="Mosque contact name"
+          placeholder={t('Name or mosque, e.g. Al-Falah Mosque committee', 'Nama atau masjid, cth. AJK Masjid Al-Falah')}
+          aria-label={t('Mosque contact name', 'Nama hubungan masjid')}
           className="w-full min-h-[48px] rounded-xl border border-stoneLine bg-parchment px-3 text-base text-ink placeholder:text-olive/70"
         />
         <div className="flex gap-2">
@@ -781,14 +816,14 @@ ${guide.actionSteps
             inputMode="tel"
             value={contact.phone}
             onChange={(e) => updateContact('phone', e.target.value)}
-            placeholder="Phone number"
-            aria-label="Mosque contact phone number"
+            placeholder={t('Phone number', 'Nombor telefon')}
+            aria-label={t('Mosque contact phone number', 'Nombor telefon masjid')}
             className="flex-1 min-w-0 min-h-[48px] rounded-xl border border-stoneLine bg-parchment px-3 text-base text-ink placeholder:text-olive/70"
           />
           {telHref && (
             <a
               href={`tel:${telHref}`}
-              aria-label="Call saved mosque contact"
+              aria-label={t('Call saved mosque contact', 'Hubungi masjid yang disimpan')}
               className="min-w-[48px] min-h-[48px] rounded-xl bg-sage text-linen flex items-center justify-center hover:bg-sage-dark motion-safe:transition-colors"
             >
               <Phone className="w-5 h-5" />
@@ -798,14 +833,14 @@ ${guide.actionSteps
       </section>
 
       {/* NEARBY: location-based places (OpenStreetMap) */}
-      <NearbyPlaces caseId={guide.id} />
+      <NearbyPlaces caseId={guide.id} ms={ms} />
 
       {/* SHARE: WhatsApp preview + PDF */}
       <section className="rounded-3xl bg-parchment border border-stoneLine p-4 space-y-4">
         <div>
-          <h3 className="font-serif text-xl font-semibold text-ink">Share with family</h3>
+          <h3 className="font-serif text-xl font-semibold text-ink">{t('Share with family', 'Kongsi dengan keluarga')}</h3>
           <p className="text-base text-olive mt-0.5">
-            This is how the message will look. Ticked items are included.
+            {t('This is how the message will look. Ticked items are included.', 'Beginilah rupa mesej. Item yang ditanda turut disertakan.')}
           </p>
         </div>
 
@@ -844,11 +879,11 @@ ${guide.actionSteps
           className="w-full min-h-[48px] rounded-xl border border-sage text-sage text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-soft motion-safe:transition-colors"
         >
           {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
-          {copied ? 'Copied. Paste it in WhatsApp or Telegram' : 'Copy message'}
+          {copied ? t('Copied. Paste it in WhatsApp or Telegram', 'Disalin. Tampal di WhatsApp atau Telegram') : t('Copy message', 'Salin mesej')}
         </button>
         {copyFailed && (
           <p role="alert" className="text-base text-terracotta">
-            Could not copy automatically. Please use the WhatsApp or Telegram button, or Save as PDF, instead.
+            {t('Could not copy automatically. Please use the WhatsApp or Telegram button, or Save as PDF, instead.', 'Tidak dapat menyalin secara automatik. Sila guna butang WhatsApp atau Telegram, atau Simpan sebagai PDF.')}
           </p>
         )}
 
@@ -868,9 +903,9 @@ ${guide.actionSteps
             ))}
           </svg>
           <div className="flex-1 min-w-0">
-            <p className="text-base font-semibold text-ink leading-tight">Printable checklist (PDF)</p>
+            <p className="text-base font-semibold text-ink leading-tight">{t('Printable checklist (PDF)', 'Senarai semak boleh cetak (PDF)')}</p>
             <p className="text-base text-olive leading-snug">
-              A4 page with tick boxes. Attach it to WhatsApp yourself.
+              {t('A4 page with tick boxes. Attach it to WhatsApp yourself.', 'Halaman A4 dengan kotak tanda. Lampirkan sendiri di WhatsApp.')}
             </p>
           </div>
         </div>
@@ -880,7 +915,7 @@ ${guide.actionSteps
           className="w-full min-h-[48px] rounded-xl bg-brass text-linen text-base font-semibold flex items-center justify-center gap-2 hover:opacity-90 motion-safe:transition-opacity"
         >
           <Download className="w-5 h-5" />
-          Save as PDF
+          {t('Save as PDF', 'Simpan sebagai PDF')}
         </button>
       </section>
 

@@ -41,6 +41,8 @@ const KINDS: Record<
   {
     label: string;
     short: string;
+    msLabel: string;
+    msShort: string;
     icon: typeof MapPin;
     /** Nominatim searches (run in order, ~1s apart). */
     searches: Record<string, string>[];
@@ -51,6 +53,8 @@ const KINDS: Record<
 > = {
   police: {
     label: 'Police station',
+    msLabel: 'balai polis',
+    msShort: 'Polis',
     short: 'Police',
     icon: ShieldAlert,
     searches: [{ amenity: 'police' }],
@@ -59,6 +63,8 @@ const KINDS: Record<
   },
   hospital: {
     label: 'Hospital / Clinic',
+    msLabel: 'hospital / klinik',
+    msShort: 'Hospital',
     short: 'Hospital',
     icon: Hospital,
     searches: [{ amenity: 'hospital' }, { amenity: 'clinic' }],
@@ -67,6 +73,8 @@ const KINDS: Record<
   },
   masjid: {
     label: 'Mosque / Prayer hall',
+    msLabel: 'masjid / surau',
+    msShort: 'Masjid',
     short: 'Mosque',
     icon: Church,
     searches: [{ amenity: 'mosque' }, { q: 'surau' }],
@@ -75,6 +83,8 @@ const KINDS: Record<
   },
   jpn: {
     label: 'National Registration office',
+    msLabel: 'pejabat JPN',
+    msShort: 'JPN',
     short: 'Registry',
     icon: Building2,
     searches: [{ q: 'Jabatan Pendaftaran Negara' }],
@@ -124,6 +134,14 @@ const openSearch = (kind: PlaceKind, c: Coords | null) =>
 const openPlace = (p: Place) =>
   `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
 const directionsHref = (p: Place) => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
+
+const LOC_MESSAGES_MS: Partial<Record<LocStatus, string>> = {
+  denied: 'Kebenaran lokasi disekat. Tekan ikon kunci di sebelah alamat web, benarkan Lokasi, kemudian cuba lagi.',
+  unavailable: 'Peranti anda tidak dapat mencari lokasi. Hidupkan Lokasi / GPS dan cuba lagi.',
+  timeout: 'Mencari lokasi mengambil masa terlalu lama. Sila cuba lagi, sebaiknya dekat tingkap atau dengan Wi-Fi dihidupkan.',
+  insecure: 'Lokasi hanya berfungsi pada pautan selamat (https://) atau localhost. Buka aplikasi melalui pautan https.',
+  unsupported: 'Pelayar ini tidak boleh berkongsi lokasi.',
+};
 
 const LOC_MESSAGES: Partial<Record<LocStatus, string>> = {
   denied: 'Location permission was blocked. Tap the lock icon next to the web address, allow Location, then try again.',
@@ -250,7 +268,9 @@ async function geocode(q: string): Promise<GeoMatch[]> {
   }));
 }
 
-export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
+export default function NearbyPlaces({ caseId, ms = false }: { caseId: CaseCategory; ms?: boolean }) {
+  const t = (en: string, my: string) => (ms ? my : en);
+  const kindLabel = (k: PlaceKind) => (ms ? KINDS[k].msLabel : KINDS[k].label.toLowerCase());
   const kinds = KINDS_BY_CASE[caseId];
   const [kind, setKind] = useState<PlaceKind>(kinds[0]);
   const [loc, setLoc] = useState<LocStatus>('idle');
@@ -365,16 +385,16 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
     else if (coords) setListStatus('ready');
   };
 
-  const locMessage = LOC_MESSAGES[loc];
+  const locMessage = (ms ? LOC_MESSAGES_MS : LOC_MESSAGES)[loc];
 
   return (
     <section className="rounded-2xl bg-linen border border-stoneLine p-4 space-y-3" aria-live="polite">
       <div>
         <h3 className="flex items-center gap-2 font-serif text-xl font-semibold text-ink">
-          <MapPin className="w-5 h-5 text-sage" /> Near you now
+          <MapPin className="w-5 h-5 text-sage" /> {t('Near you now', 'Berdekatan anda')}
         </h3>
         <p className="text-base text-olive mt-0.5">
-          Find the closest places for this situation. Your location is only used when you tap the button.
+          {t('Find the closest places for this situation. Your location is only used when you tap the button.', 'Cari tempat paling dekat untuk situasi ini. Lokasi anda hanya digunakan apabila anda menekan butang.')}
         </p>
       </div>
 
@@ -383,7 +403,7 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
         className="grid gap-2"
         style={{ gridTemplateColumns: `repeat(${kinds.length}, minmax(0, 1fr))` }}
         role="tablist"
-        aria-label="Place type"
+        aria-label={t('Place type', 'Jenis tempat')}
       >
         {kinds.map((k) => {
           const Icon = KINDS[k].icon;
@@ -400,7 +420,7 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
               }`}
             >
               <Icon className="w-5 h-5" />
-              {KINDS[k].short}
+              {ms ? KINDS[k].msShort : KINDS[k].short}
             </button>
           );
         })}
@@ -419,7 +439,7 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
           ) : (
             <Navigation className="w-5 h-5" />
           )}
-          {loc === 'locating' ? 'Finding your location…' : loc === 'idle' ? 'Use my location' : 'Try my location again'}
+          {loc === 'locating' ? t('Finding your location…', 'Mencari lokasi anda…') : loc === 'idle' ? t('Use my location', 'Guna lokasi saya') : t('Try my location again', 'Cuba lokasi saya semula')}
         </button>
       )}
       {/* Or type a place */}
@@ -432,7 +452,7 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
         className="space-y-2"
       >
         <label htmlFor="nearby-place" className="block text-base font-semibold text-ink">
-          Or check near another place
+          {t('Or check near another place', 'Atau semak berdekatan tempat lain')}
         </label>
         <div className="flex gap-2">
           <div className="relative flex-1 min-w-0">
@@ -445,7 +465,7 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
               enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g. Bangi, Seksyen 7, a hospital name"
+              placeholder={t('e.g. Bangi, Seksyen 7, a hospital name', 'cth. Bangi, Seksyen 7, nama hospital')}
               className="w-full min-h-[48px] rounded-xl border border-stoneLine bg-parchment pl-10 pr-3 text-base text-ink placeholder:text-olive/70 focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage"
             />
           </div>
@@ -457,11 +477,11 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
             {geoStatus === 'searching' ? (
               <LoaderCircle className="w-5 h-5 animate-spin motion-reduce:animate-none" />
             ) : (
-              'Find'
+              t('Find', 'Cari')
             )}
           </button>
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" aria-label="Quick areas">
+        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" aria-label={t('Quick areas', 'Kawasan pantas')}>
           {AREA_CHIPS.map((area) => (
             <button
               key={area}
@@ -475,17 +495,17 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
         </div>
         {geoStatus === 'none' && (
           <p role="alert" className="text-base text-terracotta">
-            No place found for &ldquo;{query}&rdquo;. Try adding the town, e.g. &ldquo;Seksyen 7 Shah Alam&rdquo;.
+            {t('No place found for', 'Tiada tempat ditemui untuk')} &ldquo;{query}&rdquo;. {t('Try adding the town, e.g.', 'Cuba tambah nama bandar, cth.')} &ldquo;Seksyen 7 Shah Alam&rdquo;.
           </p>
         )}
         {geoStatus === 'error' && (
           <p role="alert" className="text-base text-terracotta">
-            Place search is not responding. Please try again in a moment, or use Open in Google Maps below.
+            {t('Place search is not responding. Please try again in a moment, or use Open in Google Maps below.', 'Carian tempat tidak bertindak balas. Sila cuba sebentar lagi, atau guna Buka di Google Maps di bawah.')}
           </p>
         )}
         {matches.length > 1 && (
           <div className="space-y-1">
-            <p className="text-sm text-olive">Not the right place? Pick another match:</p>
+            <p className="text-sm text-olive">{t('Not the right place? Pick another match:', 'Bukan tempat yang betul? Pilih padanan lain:')}</p>
             <div className="flex flex-wrap gap-2">
               {matches.map((m) => {
                 const active = coords?.lat === m.lat && coords?.lon === m.lon;
@@ -512,20 +532,19 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
         <p className="flex items-center gap-2 rounded-xl bg-sage-soft border border-sage/20 px-3 py-2 text-base text-ink">
           <MapPin className="w-4 h-4 text-sage shrink-0" />
           <span className="min-w-0">
-            Showing {KINDS[activeKind].label} near <strong>{originLabel}</strong>
+            {t('Showing', 'Menunjukkan')} {kindLabel(activeKind)} {t('near', 'berdekatan')} <strong>{originLabel}</strong>
           </span>
         </p>
       )}
 
       {locMessage && (
         <p role="alert" className="rounded-xl bg-terracotta-soft border border-terracotta/20 p-3 text-base text-ink">
-          {locMessage} The map below shows Selangor in the meantime.
+          {locMessage} {t('The map below shows Selangor in the meantime.', 'Peta di bawah menunjukkan Selangor buat sementara.')}
         </p>
       )}
       {loc === 'ok' && coords && !inSelangorArea(coords) && (
         <p className="rounded-xl bg-brass-soft border border-brass/30 p-3 text-base text-ink">
-          You seem to be outside Selangor. The steps in this guide are for Selangor. Please check with your local
-          authorities.
+          {t('You seem to be outside Selangor. The steps in this guide are for Selangor. Please check with your local authorities.', 'Anda kelihatan berada di luar Selangor. Langkah dalam panduan ini untuk Selangor. Sila semak dengan pihak berkuasa tempatan anda.')}
         </p>
       )}
 
@@ -534,13 +553,13 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
         <div className="relative w-full h-56">
           {!mapLoaded && (
             <div className="absolute inset-0 flex items-center justify-center gap-2 text-base text-olive">
-              <LoaderCircle className="w-5 h-5 animate-spin motion-reduce:animate-none" /> Loading map…
+              <LoaderCircle className="w-5 h-5 animate-spin motion-reduce:animate-none" /> {t('Loading map…', 'Memuatkan peta…')}
             </div>
           )}
           <iframe
             key={mapSrc}
             src={mapSrc}
-            title={selected ? `Map of ${selected.name}` : `Map of nearby ${KINDS[activeKind].label}`}
+            title={selected ? `${t('Map of', 'Peta')} ${selected.name}` : `${t('Map of nearby', 'Peta')} ${kindLabel(activeKind)}`}
             className="absolute inset-0 w-full h-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -552,8 +571,8 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
             {selected
               ? selected.name
               : coords
-                ? `${KINDS[activeKind].label} near ${originLabel || 'you'}`
-                : `${KINDS[activeKind].label} in Selangor`}
+                ? `${kindLabel(activeKind)} ${t('near', 'berdekatan')} ${originLabel || t('you', 'anda')}`
+                : `${kindLabel(activeKind)} ${t('in Selangor', 'di Selangor')}`}
           </p>
           <a
             href={mapOpenHref}
@@ -561,7 +580,7 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
             rel="noopener noreferrer"
             className="shrink-0 min-h-[44px] px-3 rounded-lg border border-sage text-sage text-base font-semibold inline-flex items-center gap-1.5 hover:bg-sage-soft"
           >
-            <ExternalLink className="w-4 h-4" /> Open in Google Maps
+            <ExternalLink className="w-4 h-4" /> {t('Open in Google Maps', 'Buka di Google Maps')}
           </a>
         </div>
       </div>
@@ -570,13 +589,13 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
       {loc === 'ok' && listStatus === 'loading' && (
         <p className="flex items-center gap-2 text-base text-olive min-h-[44px]">
           <LoaderCircle className="w-5 h-5 animate-spin motion-reduce:animate-none" />
-          Listing the closest {KINDS[activeKind].label}…
+          {t('Listing the closest', 'Menyenaraikan')} {kindLabel(activeKind)}{t('…', ' terdekat…')}
         </p>
       )}
       {loc === 'ok' && listStatus === 'error' && (
         <div role="alert" className="rounded-xl bg-parchment border border-stoneLine p-3 space-y-1">
           <p className="text-base text-ink">
-            The list service is busy right now. The map above still shows nearby places.
+            {t('The list service is busy right now. The map above still shows nearby places.', 'Perkhidmatan senarai sibuk sekarang. Peta di atas masih menunjukkan tempat berdekatan.')}
           </p>
           {coords && (
             <button
@@ -584,15 +603,14 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
               onClick={() => void loadList(activeKind, coords)}
               className="min-h-[44px] text-base font-semibold text-sage underline"
             >
-              Try the list again
+              {t('Try the list again', 'Cuba senarai semula')}
             </button>
           )}
         </div>
       )}
       {loc === 'ok' && listStatus === 'ready' && list && list.length === 0 && (
         <p className="rounded-xl bg-parchment border border-stoneLine p-3 text-base text-ink">
-          No {KINDS[activeKind].label} within {RADIUS_M / 1000} km in the map data. Use the map above or open Google
-          Maps.
+          {t('No', 'Tiada')} {kindLabel(activeKind)} {t('within', 'dalam')} {RADIUS_M / 1000} km {t('in the map data. Use the map above or open Google Maps.', 'dalam data peta. Guna peta di atas atau buka Google Maps.')}
         </p>
       )}
       {loc === 'ok' && listStatus === 'ready' && list && list.length > 0 && (
@@ -620,18 +638,18 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
                     rel="noopener noreferrer"
                     className="min-h-[44px] rounded-lg bg-sage text-linen text-base font-semibold flex items-center justify-center gap-1.5"
                   >
-                    <Navigation className="w-4 h-4" /> Directions
+                    <Navigation className="w-4 h-4" /> {t('Directions', 'Arah')}
                   </a>
                   {p.phone ? (
                     <a
                       href={telHref(p.phone)}
                       className="min-h-[44px] rounded-lg border border-sage text-sage text-base font-semibold flex items-center justify-center gap-1.5"
                     >
-                      <Phone className="w-4 h-4" /> Call
+                      <Phone className="w-4 h-4" /> {t('Call', 'Hubungi')}
                     </a>
                   ) : (
                     <span className="min-h-[44px] rounded-lg border border-stoneLine text-olive text-sm flex items-center justify-center text-center px-1">
-                      No number listed
+                      {t('No number listed', 'Tiada nombor')}
                     </span>
                   )}
                 </div>
@@ -644,15 +662,10 @@ export default function NearbyPlaces({ caseId }: { caseId: CaseCategory }) {
 
       {loc === 'ok' && (
         <button type="button" onClick={locate} className="min-h-[44px] text-base font-semibold text-sage underline">
-          Refresh my location
+          {t('Refresh my location', 'Kemas kini lokasi saya')}
         </button>
       )}
 
-      <p className="text-sm text-olive leading-snug">
-        Map by Google Maps; list from OpenStreetMap. Kifayah has not verified these names or numbers, so please confirm
-        by phone. In an emergency, call 999. Your location is sent to these map services only to find places and is not
-        stored by Kifayah.
-      </p>
     </section>
   );
 }
