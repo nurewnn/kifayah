@@ -92,7 +92,7 @@ const KINDS_BY_CASE: Record<CaseCategory, PlaceKind[]> = {
 // Default map centre when no location is shared: Shah Alam, Selangor.
 const SELANGOR_CENTRE = { lat: 3.0733, lon: 101.5185 };
 const RADIUS_M = 10000;
-const MAX_RESULTS = 5;
+const MAX_RESULTS = 2;
 
 type Coords = { lat: number; lon: number };
 type LocStatus = 'idle' | 'locating' | 'ok' | 'denied' | 'unavailable' | 'timeout' | 'insecure' | 'unsupported';

@@ -13,37 +13,37 @@
       "id": "natural-home",
       "title": "Natural Death at Home",
       "malayTitle": "Natural death at home (Selangor)",
-      "leadAgency": "Doctor (999 / clinic) → Police → Local mosque → National Registration Department",
+      "leadAgency": "Police → Local mosque → National Registration Department",
       "purificationRule": "Normal washing with water and shrouding. Family members are encouraged to help the mosque team.",
       "documentsToPack": [
-        "Deceased's original identity card (MyKad)",
-        "Informant's or next of kin's original identity card + a photocopy",
-        "Hospital or clinic medical book, or records of long-term illness",
-        "Doctor's death confirmation letter",
-        "Form JPN.LM02 (burial permit from the police station). Keep the blue copy"
+        "IC (MyKad) of the person who died",
+        "Your IC + 1 photocopy",
+        "Their medical book or hospital records",
+        "Doctor's letter confirming the death",
+        "Burial permit (Form JPN.LM02) from the police. Keep the blue copy"
       ],
       "actionSteps": [
         {
           "phase": "1. Confirm & Report (First Hours)",
           "items": [
-            "Call 999 or the nearest clinic so a medical officer can confirm the death and give a death confirmation letter.",
-            "If the death was sudden or unexpected, the police may need a post-mortem first.",
-            "Report at the nearest police station with the doctor's letter, both original identity cards and the medical records.",
-            "Collect Form JPN.LM02 (burial permit) and keep the blue copy."
+            "Call 999 or a clinic. A doctor will confirm the death and give you a letter.",
+            "If the death was sudden, the police may ask for a post-mortem.",
+            "Go to the police station. Bring the doctor's letter, both ICs and the medical records.",
+            "Get the burial permit (Form JPN.LM02). Keep the blue copy."
           ]
         },
         {
-          "phase": "2. Local Mosque & Burial",
+          "phase": "2. Mosque & Burial",
           "items": [
-            "Contact your local mosque committee or death-benefit committee with Form JPN.LM02 ready.",
-            "Arrange the washing, shrouding and funeral prayer (family members or a spouse of the same gender may help).",
-            "At the cemetery, give a copy of Form JPN.LM02 to the cemetery caretaker."
+            "Call your local mosque. Have the burial permit ready.",
+            "Arrange the washing, shroud and funeral prayer. Family of the same gender can help.",
+            "At the cemetery, give a copy of the burial permit to the caretaker."
           ]
         },
         {
-          "phase": "3. Official Registration (Within 7 Days)",
+          "phase": "3. Register the Death (Within 7 Days)",
           "items": [
-            "Bring the blue copy of Form JPN.LM02 and both original identity cards to any National Registration Department office for the free death certificate."
+            "Go to any National Registration Department (JPN) office with the blue copy and both ICs. Get the death certificate for free."
           ]
         }
       ],
@@ -58,30 +58,30 @@
       "leadAgency": "Hospital & Ministry of Health → National Registration Department",
       "purificationRule": "No washing with water. Dry ablution is done over the outer sealed body bag. Never open the bag or coffin.",
       "documentsToPack": [
-        "Deceased's identity card (MyKad) & hospital admission records",
-        "Next of kin's original identity card",
-        "Hospital death confirmation & Form JPN.LM02 (issued by the hospital, so no police station visit is needed)"
+        "IC (MyKad) of the person who died + hospital records",
+        "Your IC",
+        "Hospital's death letter + burial permit (Form JPN.LM02). The hospital gives these, so you do not need to go to the police"
       ],
       "actionSteps": [
         {
-          "phase": "1. Hospital Procedure (Ministry of Health)",
+          "phase": "1. At the Hospital",
           "items": [
-            "Follow the hospital's current Ministry of Health procedure. Do not ask to bring the body home for washing.",
-            "Let trained hospital or religious officers perform dry ablution over the outer body bag.",
-            "Make sure family members do not open the sealed bag or coffin."
+            "Follow the hospital's rules. Do not ask to take the body home to wash it.",
+            "Trained hospital staff will do dry ablution over the body bag.",
+            "Do not open the sealed body bag or coffin."
           ]
         },
         {
           "phase": "2. Funeral Prayer & Burial",
           "items": [
-            "Arrange transport to the cemetery with the hospital mortuary and the health inspectors.",
-            "Perform the funeral prayer (relatives who are far away may pray the funeral prayer in absence)."
+            "Arrange transport to the cemetery with the hospital mortuary.",
+            "Do the funeral prayer. Family who are far away can pray from where they are."
           ]
         },
         {
-          "phase": "3. Official Registration (Within 7 Days)",
+          "phase": "3. Register the Death (Within 7 Days)",
           "items": [
-            "Ask the hospital whether it has registered the death. If not, bring the blue copy of Form JPN.LM02 and the identity cards to the National Registration Department for the death certificate."
+            "Ask the hospital if it has registered the death. If not, take the blue copy and ICs to JPN to get the death certificate."
           ]
         }
       ],
@@ -96,32 +96,32 @@
       "leadAgency": "Fire and Rescue Department & Police → Hospital Forensic Unit → Local mosque → National Registration Department",
       "purificationRule": "Dry ablution replaces washing with water if deep burns could make the skin come away (confirm with a religious teacher).",
       "documentsToPack": [
-        "Deceased's identity card (if recovered), or the family's birth or marriage certificates",
-        "Close family members' identity cards for DNA sampling",
-        "Police report & the investigating officer's contact",
-        "Forensic release form & burial permit (issued after the post-mortem and DNA match)"
+        "IC of the person who died (if found), or a birth or marriage certificate",
+        "ICs of close family, for DNA tests",
+        "Police report + the police officer's phone number",
+        "Forensic release form + burial permit (given after the post-mortem and DNA match)"
       ],
       "actionSteps": [
         {
-          "phase": "1. Scene & Forensic Transfer",
+          "phase": "1. After the Fire",
           "items": [
-            "Let the Fire and Rescue Department and the police move the remains to the Hospital Forensic Unit.",
-            "Choose one family member to keep in touch with the police investigating officer."
+            "Fire and Rescue and the police will take the body to the hospital forensic unit.",
+            "Choose one family member to talk to the police officer in charge."
           ]
         },
         {
-          "phase": "2. Identification & Release",
+          "phase": "2. Identify the Body",
           "items": [
-            "Give DNA samples from close family members as soon as you are asked.",
-            "Tell the mosque team that release may take several days (post-mortem + DNA match). This is normal, not a delay you caused."
+            "Give DNA samples from close family when asked.",
+            "Tell the mosque it may take a few days (post-mortem + DNA test). This is normal."
           ]
         },
         {
-          "phase": "3. Claim, Funeral & Registration",
+          "phase": "3. Collect, Bury & Register",
           "items": [
-            "Claim the remains at the Forensic Unit once the police and forensic team give clearance.",
-            "Confirm dry ablution or washing with the hospital religious officer or a religious teacher.",
-            "Complete the funeral prayer and burial, then register the death at the National Registration Department."
+            "Collect the body from the forensic unit once the police and forensic team say OK.",
+            "Ask the hospital religious officer whether to wash the body or do dry ablution.",
+            "Do the funeral prayer and burial. Then register the death at JPN."
           ]
         }
       ],

@@ -25,6 +25,7 @@ import {
   MessageCircle,
   Phone,
   RotateCcw,
+  Send,
   Stethoscope,
 } from 'lucide-react';
 import rawGuide from '@/data/quick-guide.selangor.json';
@@ -34,7 +35,6 @@ import NearbyPlaces from './NearbyPlaces';
 const guides = rawGuide.guides as QuickGuideCase[];
 const STORAGE_KEY = 'kifayah_quick_guide_ticks_v1';
 const CONTACT_KEY = 'kifayah_quick_guide_contact_v1';
-const FOOTER_LINE = "Shafi'i school (Malaysia) · Selangor · Consult a religious officer for special cases.";
 
 const CASE_META: Record<CaseCategory, { label: string; icon: typeof Home }> = {
   'natural-home': { label: 'At home', icon: Home },
@@ -42,13 +42,22 @@ const CASE_META: Record<CaseCategory, { label: string; icon: typeof Home }> = {
   'fire-rentung': { label: 'Fire', icon: Flame },
 };
 
+// Malaysia has no separate death hotline: MyGOV says to call 999 to have a death at home
+// confirmed (999 connects to the ambulance, police and fire services). A hospital death is
+// confirmed by the hospital, so no call button is shown for it.
+const CALL_LABEL: Record<CaseCategory, string | null> = {
+  'natural-home': 'Death at home? Call 999 to have it confirmed',
+  'infectious-covid': null,
+  'fire-rentung': 'Fire? Call 999 for Fire and Rescue and the police',
+};
+
 /* ---------- Document thumbnails (plain inline SVG, no imagery of the deceased) ---------- */
 
 type DocKind = 'id' | 'book' | 'letter' | 'form';
 
 function docKind(text: string): DocKind {
-  if (/mykad|identity card/i.test(text)) return 'id';
-  if (/medical book|illness/i.test(text)) return 'book';
+  if (/mykad|\bics?\b/i.test(text)) return 'id';
+  if (/medical book|records/i.test(text)) return 'book';
   if (/letter|certification|confirmation/i.test(text)) return 'letter';
   return 'form';
 }
@@ -276,9 +285,6 @@ export default function QuickGuideTab() {
         '',
       ]),
       `Progress: ${doneCount}/${allKeys.length} (${percent}%)`,
-      '',
-      `_Source: ${guide.source} · ${guide.sourceRef} · Reviewed: ${guide.reviewedBy}_`,
-      `_${FOOTER_LINE}_`,
     ].join('\n');
 
   const handleCopyWhatsApp = async () => {
@@ -300,6 +306,14 @@ export default function QuickGuideTab() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  // Telegram share link: opens Telegram with the message ready; the user picks the chat.
+  // Telegram does not read WhatsApp's *bold* / _italic_ markers, so they are removed.
+  const handleSendTelegram = () => {
+    const plain = buildChecklistText().replace(/\*([^*\n]+)\*/g, '$1').replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g, '$1$2');
+    const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.origin)}&text=${encodeURIComponent(plain)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   // Save as PDF: prints from a hidden iframe; the user picks "Save as PDF" in the dialog.
   const handleSavePdf = () => {
     const box = (key: string) => (checked[key] ? '<span class="bx on">&#10003;</span>' : '<span class="bx"></span>');
@@ -318,7 +332,6 @@ ul{list-style:none;margin:0;padding:0}
 li{display:flex;gap:10px;align-items:flex-start;margin:6px 0;break-inside:avoid}
 .bx{flex:none;width:16px;height:16px;border:1.5px solid #56645F;border-radius:4px;margin-top:3px;text-align:center;font:700 12px/14px Arial}
 .bx.on{background:#1E4D3B;border-color:#1E4D3B;color:#fff}
-footer{margin-top:24px;padding-top:10px;border-top:1px solid #E3DDD0;font-size:12px;color:#56645F}
 </style></head><body>
 <div class="hd"><small>Kifayah &middot; Quick Guide</small><h1>${escHtml(guide.title)}</h1><p>Selangor &middot; ${escHtml(agencies.join(' → '))}</p></div>
 <div class="note"><b>Purification:</b> ${escHtml(guide.purificationRule)}</div>
@@ -332,7 +345,6 @@ ${guide.actionSteps
         .join('')}</ul>`,
   )
   .join('')}
-<footer>Source: ${escHtml(guide.source)} &middot; ${escHtml(guide.sourceRef)} &middot; Reviewed: ${escHtml(guide.reviewedBy)}<br>${escHtml(FOOTER_LINE)}</footer>
 </body></html>`;
     const frame = document.createElement('iframe');
     frame.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
@@ -387,13 +399,15 @@ ${guide.actionSteps
           </div>
         </div>
 
-        <a
-          href="tel:999"
-          className="w-full min-h-[48px] rounded-xl bg-terracotta text-linen text-base font-semibold flex items-center justify-center gap-2 hover:opacity-90 motion-safe:transition-opacity"
-        >
-          <Phone className="w-5 h-5" />
-          Emergency or unsure? Call 999
-        </a>
+        {CALL_LABEL[guide.id] && (
+          <a
+            href="tel:999"
+            className="w-full min-h-[48px] rounded-xl bg-terracotta text-linen text-base font-semibold flex items-center justify-center gap-2 px-3 text-center leading-tight hover:opacity-90 motion-safe:transition-opacity"
+          >
+            <Phone className="w-5 h-5 shrink-0" />
+            {CALL_LABEL[guide.id]}
+          </a>
+        )}
 
         <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Situation">
           {guides.map((g) => {
@@ -806,25 +820,35 @@ ${guide.actionSteps
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSendWhatsApp}
-          className="w-full min-h-[48px] rounded-xl bg-sage text-linen text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-dark motion-safe:transition-colors"
-        >
-          <MessageCircle className="w-5 h-5" />
-          Send via WhatsApp
-        </button>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleSendWhatsApp}
+            className="min-h-[48px] rounded-xl bg-sage text-linen text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-dark motion-safe:transition-colors"
+          >
+            <MessageCircle className="w-5 h-5" />
+            WhatsApp
+          </button>
+          <button
+            type="button"
+            onClick={handleSendTelegram}
+            className="min-h-[48px] rounded-xl bg-[#229ED9] text-white text-base font-semibold flex items-center justify-center gap-2 hover:opacity-90 motion-safe:transition-opacity"
+          >
+            <Send className="w-5 h-5" />
+            Telegram
+          </button>
+        </div>
         <button
           type="button"
           onClick={handleCopyWhatsApp}
           className="w-full min-h-[48px] rounded-xl border border-sage text-sage text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-soft motion-safe:transition-colors"
         >
           {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
-          {copied ? 'Copied. Paste it in WhatsApp' : 'Copy message'}
+          {copied ? 'Copied. Paste it in WhatsApp or Telegram' : 'Copy message'}
         </button>
         {copyFailed && (
           <p role="alert" className="text-base text-terracotta">
-            Could not copy automatically. Please use Send via WhatsApp or Save as PDF instead.
+            Could not copy automatically. Please use the WhatsApp or Telegram button, or Save as PDF, instead.
           </p>
         )}
 
@@ -869,9 +893,6 @@ ${guide.actionSteps
         </div>
       )}
 
-      <p className="font-mono text-xs text-olive px-1">
-        Source: {guide.source} · {guide.sourceRef} · Reviewed: {guide.reviewedBy}
-      </p>
     </div>
   );
 }
