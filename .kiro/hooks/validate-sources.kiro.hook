@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Validate Malaysian Sources on Save",
+  "description": "Blocks any unsourced fiqh step or RAG knowledge entry whenever src/data/*.json is saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/data/*.json"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run validate:sources"
+  }
+}

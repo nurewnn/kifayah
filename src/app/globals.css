@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #F6F3EC;
+  color: #1A2421;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}

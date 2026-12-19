@@ -1,0 +1,318 @@
+{
+  "state": "Selangor",
+  "authority": "JAIS · PDRM · KKM · JPN",
+  "mazhab": "Mazhab Syafi'i (Malaysia)",
+  "disclaimer": "Rujuk pegawai agama untuk kes khas.",
+  "prepKitItems": [
+    {
+      "id": "kain-kafan",
+      "name": "Kain Kafan (3 layers men / 5 women)",
+      "malayName": "Kain Kafan Putih",
+      "requiredFor": ["natural-home"],
+      "purpose": "White unsewn shroud layers used after mandi jenazah.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS",
+      "sourceRef": "Garis Panduan Pengurusan Jenazah Islam Selangor"
+    },
+    {
+      "id": "air-mutlak",
+      "name": "Clean Water Basin (Air Mutlak)",
+      "malayName": "Air Mutlak & Baldi",
+      "requiredFor": ["natural-home"],
+      "purpose": "Used for normal water mandi in a natural death without physical or infection barriers.",
+      "wrongNote": "In confirmed infectious disease (COVID-19) or severe fire burn (rentung) cases, water mandi is replaced by tayammum.",
+      "source": "KKM SOP & Pejabat Mufti Wilayah Persekutuan",
+      "sourceRef": "Hukum Ganti Mandi Kepada Tayammum (Keuzuran)"
+    },
+    {
+      "id": "daun-bidara",
+      "name": "Daun Bidara & Mild Soap",
+      "malayName": "Air Daun Bidara",
+      "requiredFor": ["natural-home"],
+      "purpose": "Recommended by Sunnah for cleansing washes during normal mandi jenazah.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS",
+      "sourceRef": "Sunnah Basuhan Daun Bidara"
+    },
+    {
+      "id": "kapur-barus",
+      "name": "Camphor Water (Air Kapur Barus)",
+      "malayName": "Serbuk Kapur Barus",
+      "requiredFor": ["natural-home"],
+      "purpose": "Used in the final rinse of normal mandi jenazah as recommended by Sunnah.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS",
+      "sourceRef": "Bilasan Akhir Air Kapur Barus"
+    },
+    {
+      "id": "kapas-sarung-tangan",
+      "name": "Cotton & Disposable Gloves",
+      "malayName": "Kapas & Sarung Tangan",
+      "requiredFor": ["natural-home"],
+      "purpose": "Protects hygiene and dignity during istinja' and shrouding.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS",
+      "sourceRef": "Kelengkapan Pengurusan Jenazah"
+    },
+    {
+      "id": "debu-tayammum",
+      "name": "Clean Tayammum Dust",
+      "malayName": "Debu Tayammum",
+      "requiredFor": ["infectious-covid", "fire-rentung"],
+      "purpose": "Replaces water mandi when infectious containment (over outer body bag) or severe deep burns prevent washing.",
+      "wrongNote": "For a normal natural death without physical or infection barriers, water mandi is required instead of tayammum.",
+      "source": "KKM COVID-19 SOP & Pejabat Mufti Wilayah Persekutuan",
+      "sourceRef": "Tayammum Jenazah Kes Berjangkit & Rentung"
+    }
+  ],
+  "mandiSequence": [
+    {
+      "id": "m1",
+      "order": 1,
+      "title": "Privacy, Aurat & Niat",
+      "detail": "Place the jenazah in a private enclosed space covered from navel to knees (aurat), and make intention (niat) for mandi jenazah.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS"
+    },
+    {
+      "id": "m2",
+      "order": 2,
+      "title": "Gentle Istinja' & Initial Cleansing",
+      "detail": "Wearing gloves, gently cleanse impurities while keeping the aurat covered at all times.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS"
+    },
+    {
+      "id": "m3",
+      "order": 3,
+      "title": "Wuduk for the Jenazah",
+      "detail": "Perform wuduk gently as done for prayer, wiping carefully without forcing water into the nose or mouth.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS"
+    },
+    {
+      "id": "m4",
+      "order": 4,
+      "title": "Water & Daun Bidara Wash (Right Side First)",
+      "detail": "Wash with clean water and daun bidara starting from the right side, in odd counts (3, 5, or 7 washes) until clean.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS"
+    },
+    {
+      "id": "m5",
+      "order": 5,
+      "title": "Final Kapur Barus Rinse & Gentle Drying",
+      "detail": "Pour the final rinse mixed with kapur barus, gently dry with a clean towel, and proceed to kafan.",
+      "source": "Jabatan Mufti Negeri Selangor & JAIS"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "natural-home",
+      "code": "A",
+      "title": "Natural Death at Home",
+      "malayTitle": "Kematian Biasa di Rumah · 3:00 Pagi",
+      "setting": "A loved one with a chronic medical history passes away peacefully at home in Shah Alam at 3:00 AM. No experienced elders are nearby.",
+      "leadAgency": "Doctor (999/Clinic) · PDRM · Masjid Kariah (JAIS)",
+      "keyShift": "Obtain PDRM Borang JPN.LM02 first, then normal water mandi & kafan with kariah.",
+      "steps": [
+        {
+          "id": "a1",
+          "timeLabel": "03:05 AM · First Minutes",
+          "prompt": "What should you do first to hasten the burial properly without causing legal delays?",
+          "context": "Relatives want to call the masjid van immediately before any medical confirmation.",
+          "choices": [
+            {
+              "id": "a1-wrong",
+              "label": "Call the masjid van immediately to start mandi and prepare the grave.",
+              "isCorrect": false,
+              "consequence": "The masjid kariah cannot proceed with burial without medical confirmation and a Police Burial Permit (JPN.LM02), delaying the funeral.",
+              "guidance": "Call 999 or the nearest clinic/hospital first so a medical officer can confirm death and issue Surat Pengesahan Kematian."
+            },
+            {
+              "id": "a1-right",
+              "label": "Call 999 or a nearby clinic/hospital for a medical officer to issue Surat Pengesahan Kematian.",
+              "isCorrect": true,
+              "consequence": "Medical confirmation is issued quickly, unlocking the police burial permit right away.",
+              "guidance": "Never disturb the scene if a death is sudden or unexplained."
+            }
+          ],
+          "source": "MyGovernment Portal & SPJM Malaysia",
+          "sourceRef": "Prosedur Pengesahan Kematian di Rumah (Luar Hospital)",
+          "sourceUrl": "https://www.malaysia.gov.my",
+          "reviewedBy": "Verified against MY public portal · Pending Ustaz sign-off"
+        },
+        {
+          "id": "a2",
+          "timeLabel": "04:15 AM · Balai Polis",
+          "prompt": "With the doctor's confirmation letter ready, where do you go next and what must you bring?",
+          "context": "A cousin suggests bringing just a WhatsApp photo of the deceased's MyKad.",
+          "choices": [
+            {
+              "id": "a2-wrong",
+              "label": "Go with only a WhatsApp photo of the MyKad.",
+              "isCorrect": false,
+              "consequence": "Balai Polis requires original MyKads and the medical letter to issue Borang JPN.LM02, causing a wasted trip.",
+              "guidance": "Bring the deceased's original MyKad, informant's MyKad (original & copy), doctor's letter, and medical book."
+            },
+            {
+              "id": "a2-right",
+              "label": "Report at Balai Polis with the doctor's letter, original MyKads, and medical book to get Borang JPN.LM02 (Permit Mengubur).",
+              "isCorrect": true,
+              "consequence": "PDRM issues Borang JPN.LM02 cleanly so masjid kariah and cemetery arrangements can proceed.",
+              "guidance": "Keep a copy of JPN.LM02 to hand to the Penjaga Tanah Kubur."
+            }
+          ],
+          "source": "Jabatan Pendaftaran Negara (JPN) & PDRM",
+          "sourceRef": "Borang JPN.LM02 (Permit Mengubur)",
+          "sourceUrl": "https://www.jpn.gov.my",
+          "reviewedBy": "Verified against JPN portal"
+        },
+        {
+          "id": "a3",
+          "timeLabel": "Within 7 Working Days · JPN",
+          "prompt": "After burial, is Borang JPN.LM02 already the official Death Certificate (Sijil Kematian)?",
+          "context": "Family asks whether JPN.LM02 can be used for KWSP, bank, and pusaka matters.",
+          "choices": [
+            {
+              "id": "a3-wrong",
+              "label": "Yes, JPN.LM02 is the final death certificate.",
+              "isCorrect": false,
+              "consequence": "Banks, KWSP, and pusaka offices reject JPN.LM02, and late registration past 7 working days adds extra steps.",
+              "guidance": "Bring JPN.LM02 and both MyKads to JPN within 7 working days to collect the official Sijil Kematian (free)."
+            },
+            {
+              "id": "a3-right",
+              "label": "No — visit JPN within 7 working days with JPN.LM02 and original MyKads to collect the official Sijil Kematian.",
+              "isCorrect": true,
+              "consequence": "You receive the official Sijil Kematian free of charge for pusaka, KWSP, and takaful matters.",
+              "guidance": "Keep several copies ready for financial institutions."
+            }
+          ],
+          "source": "Jabatan Pendaftaran Negara (JPN)",
+          "sourceRef": "Pendaftaran Kematian Biasa (7 Hari Bekerja)",
+          "sourceUrl": "https://www.jpn.gov.my",
+          "reviewedBy": "Verified against JPN portal"
+        }
+      ]
+    },
+    {
+      "id": "infectious-covid",
+      "code": "B",
+      "title": "Infectious Disease (COVID-19)",
+      "malayTitle": "Penyakit Berjangkit · SOP Hospital KKM",
+      "setting": "A Selangor hospital notifies you that a family member admitted with confirmed COVID-19 has passed away.",
+      "leadAgency": "Hospital · Ministry of Health (KKM)",
+      "keyShift": "Hospital KKM leads · Tayammum over sealed outer bag · Never open bag.",
+      "steps": [
+        {
+          "id": "b1",
+          "timeLabel": "Hour 1 · Hospital Containment",
+          "prompt": "Relatives want to bring the body home for normal water mandi. What is the correct decision?",
+          "context": "Everyone misses them and expects the usual home gathering.",
+          "choices": [
+            {
+              "id": "b1-wrong",
+              "label": "Insist on bringing the body home for normal water mandi with neighbours.",
+              "isCorrect": false,
+              "consequence": "KKM SOP prohibits open home washing for confirmed infectious deaths due to severe contagion risk to living relatives.",
+              "guidance": "Follow KKM hospital containment: tayammum is performed over the outermost sealed body bag."
+            },
+            {
+              "id": "b1-right",
+              "label": "Follow KKM hospital SOP — no water mandi; trained officers perform tayammum over the outermost sealed body bag.",
+              "isCorrect": true,
+              "consequence": "The fardhu kifayah duty is fulfilled validly while protecting the living (hifz al-nafs).",
+              "guidance": "Explain gently to relatives that tayammum fully replaces mandi under Shariah uzur."
+            }
+          ],
+          "source": "Kementerian Kesihatan Malaysia (KKM) & Pejabat Mufti WP",
+          "sourceRef": "SOP Pengurusan Jenazah COVID-19 · Tayammum atas Beg Mayat",
+          "sourceUrl": "https://www.moh.gov.my",
+          "reviewedBy": "Verified against KKM & Mufti WP"
+        },
+        {
+          "id": "b2",
+          "timeLabel": "Hour 2 · Final Viewing & Solat",
+          "prompt": "A sibling asks to unzip the sealed body bag briefly for a final kiss. What should you do?",
+          "context": "It is a deeply emotional moment at the hospital mortuary.",
+          "choices": [
+            {
+              "id": "b2-wrong",
+              "label": "Unzip only the face area briefly while wearing a face mask.",
+              "isCorrect": false,
+              "consequence": "Opening a sealed infectious body bag breaches KKM biosafety protocol and puts family members at direct risk.",
+              "guidance": "Family members must not open the sealed bag or coffin. Offer du'a and perform solat jenazah (or solat ghaib for distant relatives)."
+            },
+            {
+              "id": "b2-right",
+              "label": "Gently refuse — never open the sealed body bag or coffin; recite du'a and proceed with solat jenazah under KKM guidance.",
+              "isCorrect": true,
+              "consequence": "Your family stays safe while honouring the deceased with heartfelt du'a and solat jenazah.",
+              "guidance": "Epidemic victims also hold the hopeful reward of syahid akhirat while still receiving solat jenazah."
+            }
+          ],
+          "source": "KKM & Pejabat Mufti Wilayah Persekutuan",
+          "sourceRef": "Larangan Membuka Beg Mayat & Status Syahid Akhirat",
+          "sourceUrl": "https://muftiwp.gov.my",
+          "reviewedBy": "Verified against KKM & Mufti WP"
+        }
+      ]
+    },
+    {
+      "id": "fire-rentung",
+      "code": "C",
+      "title": "Fire Death (Body Rentung)",
+      "malayTitle": "Kematian Kebakaran · Jenazah Rentung",
+      "setting": "After a house fire in Klang, Bomba recovers a loved one whose remains are severely burned (rentung).",
+      "leadAgency": "Bomba · PDRM · Hospital Forensic Unit",
+      "keyShift": "Police/forensic case · DNA match may take days · Tayammum if un-washable.",
+      "steps": [
+        {
+          "id": "c1",
+          "timeLabel": "Hour 1 · Scene & Forensic Transfer",
+          "prompt": "Neighbours suggest calling the masjid van straight to the house. Why does the path change here?",
+          "context": "The family hopes to bury the same afternoon.",
+          "choices": [
+            {
+              "id": "c1-wrong",
+              "label": "Take the body straight to the surau for mandi and same-day burial.",
+              "isCorrect": false,
+              "consequence": "Fire fatalities are police/forensic cases — the remains must go to the Hospital Forensic Unit for post-mortem and DNA identification before release.",
+              "guidance": "Cooperate with Bomba, PDRM, and forensic officers early, and provide family DNA samples promptly."
+            },
+            {
+              "id": "c1-right",
+              "label": "Bomba and PDRM transfer the body to the Hospital Forensic Unit for post-mortem and DNA confirmation (which may take days).",
+              "isCorrect": true,
+              "consequence": "The family prepares calmly, provides DNA samples early, and avoids premature grave digging.",
+              "guidance": "Once cleared by forensics and PDRM, claim the body at the Hospital Forensic Unit."
+            }
+          ],
+          "source": "Ministry of Health Malaysia (MOH) & PDRM",
+          "sourceRef": "Garis Panduan Bedah Siasat & Pengecaman DNA Kes Kebakaran",
+          "sourceUrl": "https://www.moh.gov.my",
+          "reviewedBy": "Verified against MOH forensic guidance"
+        },
+        {
+          "id": "c2",
+          "timeLabel": "Upon Release · Mandi vs. Tayammum",
+          "prompt": "Deep third-degree burns mean pouring water would cause skin and flesh to detach. What is the Mazhab Syafi'i ruling?",
+          "context": "Family worries skipping water mandi might be sinful.",
+          "choices": [
+            {
+              "id": "c2-wrong",
+              "label": "Water mandi is strictly compulsory regardless of burn severity.",
+              "isCorrect": false,
+              "consequence": "Washing severely burned tissue harms the dignity (hurmah) of the remains.",
+              "guidance": "Per Pejabat Mufti WP, tayammum replaces water mandi when water damages the body (and if tayammum is also impossible, both are lifted)."
+            },
+            {
+              "id": "c2-right",
+              "label": "Replace water mandi with tayammum (or confirm with an ustaz if physical state prevents tayammum too), then perform solat jenazah and burial.",
+              "isCorrect": true,
+              "consequence": "The jenazah is treated with full Islamic dignity according to Mazhab Syafi'i concessions.",
+              "guidance": "Fire victims also hold the hopeful reward of syahid akhirat."
+            }
+          ],
+          "source": "Pejabat Mufti Wilayah Persekutuan",
+          "sourceRef": "Al-Kafi li al-Fatawi · Pengurusan Jenazah Terbakar / Rentung",
+          "sourceUrl": "https://muftiwp.gov.my",
+          "reviewedBy": "Verified against Pejabat Mufti WP"
+        }
+      ]
+    }
+  ]
+}
