@@ -86,12 +86,13 @@ function ReviewBadge({ id, ms }: { id: string; ms: boolean }) {
   const reason = reviewFlags.get(id);
   if (!reason) return null;
   return (
-    <p className="mt-1.5 flex items-start gap-1.5 rounded-lg bg-parchment border border-brass/40 p-2 text-[11px] leading-snug text-olive">
-      <Flag className="w-3.5 h-3.5 text-brass shrink-0 mt-px" />
-      <span>
-        <span className="font-semibold text-brass">{ms ? 'Menunggu semakan pasukan.' : 'Pending team review.'}</span> {ms ? reviewNotes[id] : reason}
-      </span>
-    </p>
+    <details className="mt-1.5 rounded-lg bg-parchment border border-brass/40 p-2 text-xs leading-relaxed text-olive">
+      <summary className="cursor-pointer font-semibold text-brass">
+        <Flag className="inline w-3.5 h-3.5 mr-1" />
+        {ms ? 'Belum disemak sepenuhnya — lihat sebab' : 'Review pending — see why'}
+      </summary>
+      <p className="mt-2">{ms ? reviewNotes[id] : reason}</p>
+    </details>
   );
 }
 

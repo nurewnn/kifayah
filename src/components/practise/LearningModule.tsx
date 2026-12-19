@@ -62,7 +62,7 @@ export default function LearningModule({
       kit: true,
     },
     ...washing.map((m) => ({
-      group: t('Guided Mandi Sequence', 'Urutan Memandikan Jenazah'),
+      group: t('Washing the Deceased', 'Memandikan Jenazah'),
       title: m.title,
       detail: m.detail,
       note: '',
@@ -77,10 +77,10 @@ export default function LearningModule({
   const progressPct = Math.round(((page + 1) / pages.length) * 100);
 
   return (
-    <section className="rounded-2xl border border-stoneLine bg-linen p-4 space-y-4 shadow-sm">
+    <section className="rounded-2xl border border-stoneLine bg-linen p-3 sm:p-4 space-y-3 sm:space-y-4 shadow-sm">
       {/* Header + Jump to Practise button */}
-      <header className="flex items-start justify-between gap-3">
-        <div>
+      <header className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-[11px] uppercase tracking-wider text-brass font-semibold">
             {t('Guided Module', 'Modul Berpandu')} · {page + 1} / {pages.length}
           </p>
@@ -94,7 +94,7 @@ export default function LearningModule({
           className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-sage-soft border border-sage/25 text-sage text-xs font-semibold hover:bg-sage hover:text-linen transition-colors"
         >
           <BookOpenCheck className="w-3.5 h-3.5" />
-          {t('Try Scenarios', 'Cuba Latihan')}
+          {t('Quiz', 'Kuiz')}
         </button>
       </header>
 
@@ -122,7 +122,7 @@ export default function LearningModule({
         >
           {pages.map((p, i) => (
             <option key={`${p.id}-${i}`} value={i}>
-              {i + 1}. {p.group} — {p.title}
+              {i + 1}. {p.title}
             </option>
           ))}
         </select>
@@ -137,7 +137,7 @@ export default function LearningModule({
 
       {/* Clean Editorial Step Explanation */}
       {!current.kit && (
-        <article aria-live="polite" className="rounded-xl bg-parchment/75 border border-stoneLine/80 p-3.5 space-y-2">
+        <article aria-live="polite" className="rounded-xl bg-parchment/75 border border-stoneLine/80 p-3 space-y-2">
           <h3 className="font-serif text-lg font-semibold text-ink leading-snug">{current.title}</h3>
           {current.context && (
             <p className="text-xs text-olive leading-relaxed">{current.context}</p>
@@ -145,7 +145,7 @@ export default function LearningModule({
           <p className="text-sm font-medium text-ink leading-relaxed">{current.detail}</p>
           {current.note && <p className="text-sm text-olive leading-relaxed">{current.note}</p>}
           {current.source && (
-            <div className="pt-1 inline-flex items-center gap-1.5 font-mono text-[11px] text-sage">
+            <div className="pt-1 flex items-start gap-1.5 text-xs text-sage break-words">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               <span>{current.source}</span>
             </div>
