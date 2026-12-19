@@ -3,6 +3,40 @@
   "authority": "JAIS · PDRM · KKM · JPN",
   "mazhab": "Mazhab Syafi'i (Malaysia)",
   "disclaimer": "Rujuk pegawai agama untuk kes khas.",
+  "reviewFlags": [
+    {
+      "targetId": "kain-kafan",
+      "reason": "The 3-layer (men) / 5-layer (women) detail is not backed by a specific sourceRef passage, and this item has no recorded reviewer."
+    },
+    {
+      "targetId": "m1",
+      "reason": "Mandi sequence entries carry a source name only. No sourceRef or reviewer is recorded. The aurat range (navel to knees) is unsupported."
+    },
+    {
+      "targetId": "m2",
+      "reason": "Mandi sequence entries carry a source name only. No sourceRef or reviewer is recorded."
+    },
+    {
+      "targetId": "m3",
+      "reason": "Mandi sequence entries carry a source name only. No sourceRef or reviewer is recorded."
+    },
+    {
+      "targetId": "m4",
+      "reason": "Mandi sequence entries carry a source name only. No sourceRef or reviewer is recorded. The right-first and odd-count (3, 5, 7) detail is unsupported."
+    },
+    {
+      "targetId": "m5",
+      "reason": "Mandi sequence entries carry a source name only. No sourceRef or reviewer is recorded."
+    },
+    {
+      "targetId": "a1-right",
+      "reason": "The advice not to disturb the scene after a sudden or unexplained death is not covered by this step's sourceRef."
+    },
+    {
+      "targetId": "c2-right",
+      "reason": "The syahid akhirat note for fire victims is not covered by this step's sourceRef (Al-Kafi on burned remains)."
+    }
+  ],
   "prepKitItems": [
     {
       "id": "kain-kafan",
@@ -196,6 +230,7 @@
       "setting": "A Selangor hospital notifies you that a family member admitted with confirmed COVID-19 has passed away.",
       "leadAgency": "Hospital · Ministry of Health (KKM)",
       "keyShift": "Hospital KKM leads · Tayammum over sealed outer bag · Never open bag.",
+      "waterMandiFactStepId": "b1",
       "steps": [
         {
           "id": "b1",
@@ -259,6 +294,7 @@
       "setting": "After a house fire in Klang, Bomba recovers a loved one whose remains are severely burned (rentung).",
       "leadAgency": "Bomba · PDRM · Hospital Forensic Unit",
       "keyShift": "Police/forensic case · DNA match may take days · Tayammum if un-washable.",
+      "waterMandiFactStepId": "c2",
       "steps": [
         {
           "id": "c1",
