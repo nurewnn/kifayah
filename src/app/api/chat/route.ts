@@ -19,6 +19,8 @@ type ChunkWithMeta = KnowledgeChunk & {
   scopeNoteEn?: string;
   scopeNoteBm?: string;
   notCovered?: string[];
+  /** Chunk is only eligible when the question (or the user's recent messages) mentions one of these. */
+  requiresAny?: string[];
 };
 
 const chunks = knowledgeData.chunks as ChunkWithMeta[];
@@ -42,7 +44,7 @@ function safeHost(url: string): string {
 /** Language of the CURRENT message only: 'bm' when 2+ common Malay whole words appear, else 'en'. */
 function detectLanguage(message: string): 'bm' | 'en' {
   const malayWords =
-    /(kena|boleh|ke|apa|macam|mana|saya|nak|tak|bila|berapa|kenapa|dekat|kat|untuk|dan|yang|ini|itu|ada|meninggal|ayah|mak|isteri|suami|anak|sudah|perlu|kalau|keguguran|gugur)/gi;
+    /\b(kena|boleh|ke|apa|apakah|adakah|bagaimana|siapa|macam|mana|saya|nak|tak|tidak|bila|berapa|kenapa|dekat|kat|untuk|dan|yang|ini|itu|ada|meninggal|ayah|mak|ibu|isteri|suami|anak|sudah|perlu|kalau|jika|keguguran|gugur|dengan|selepas|sebelum|kematian)\b/gi;
   const hits = (message.match(malayWords) || []).length;
   return hits >= 2 ? 'bm' : 'en';
 }
@@ -69,14 +71,17 @@ function detectContext(combinedText: string) {
   const asksOutOfScopeEstate =
     /(faraid|pusaka|estate|inherit|divide|bahagi harta|wasiat|hibah|harta)/.test(lower) && !funeralTerms;
 
+  // Only ask "where/how did the death happen?" when the answer truly changes by situation:
+  // reporting / permits / "what do I do" questions, or tayammum asked with no situation at all.
+  // Plain mandi/kafan questions go straight to the normal-mandi passage (which states its own condition).
   const asksAmbiguousLocationDependent =
-    /(balai polis|polis|police|pdrm|permit|mandi|tayammum|claim|tuntut|apa patut buat|what should i do|step)/.test(
+    /(balai polis|\bpolis\b|police|pdrm|permit|lapor|report|claim|tuntut|apa patut buat|apa perlu buat|apa nak buat|what should i do|what do i do|first step|langkah pertama|tayammum)/.test(
       lower,
     ) &&
     !hasHome &&
     !hasHospitalOrCovid &&
     !hasFire &&
-    !/(sijil kematian|jpn|kafan|bidara|kapur barus|gugur|keguguran|miscarriage|syahid)/.test(lower);
+    !/(sijil kematian|jpn|kafan|bidara|kapur barus|gugur|keguguran|miscarriage|janin|bayi|baby|kandungan|syahid|lemas|drown|mengejut|sudden|sdr|tiba-tiba)/.test(lower);
 
   return {
     hasHome,
@@ -111,32 +116,80 @@ function isOutOfScope(message: string, chunk: ChunkWithMeta): boolean {
   return false;
 }
 
-function retrieveVerifiedChunks(query: string): { chunk: ChunkWithMeta; score: number }[] {
-  const tokens = query
-    .toLowerCase()
-    .replace(/[^\w\s'.-]/g, ' ')
-    .split(/\s+/)
-    .filter((w) => w.length >= 2);
+/** Words that carry no topic meaning (BM + EN) — never used for matching. */
+const STOPWORDS = new Set(
+  `apa apakah adakah ada ke kah ini itu yang dan atau untuk dengan di dari pada kepada dalam saya kami kita awak anda dia
+  boleh kena perlu nak mahu tak tidak bukan sudah telah akan masih juga lagi je pun bila mana macam bagaimana kenapa siapa
+  berapa kalau jika selepas sebelum semasa sahaja ia nya tu ni the a an of to in on at for and or is are was were be been
+  do does did can could should would will i my me we our you your he she his her it its they them their what which who
+  whom how when where why if then than this that these those with from by about as not no yes there have has had any
+  after before during please tell know need want just also`.split(/\s+/).filter(Boolean),
+);
 
+/** Very common words that appear in many passages — matched with low weight only. */
+const GENERIC_TERMS = new Set([
+  'kematian', 'death', 'jenazah', 'selangor', 'keluarga', 'family', 'waris', 'dokumen', 'hospital',
+  'solat jenazah', 'days', 'open', 'buka', 'jangan', 'usik', 'kain', 'barang', 'kit', 'beg', 'bag',
+]);
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Whole-word / whole-phrase test (so "ke" never matches inside "kematian"). */
+function hasTerm(text: string, term: string): boolean {
+  const t = term.toLowerCase().trim();
+  if (!t) return false;
+  return new RegExp(`(^|[^a-z0-9])${escapeRegex(t)}($|[^a-z0-9])`, 'i').test(text);
+}
+
+/** Lowercase, split into words, drop stopwords and very short words. */
+function contentWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s.-]/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.replace(/^[.-]+|[.-]+$/g, ''))
+    .filter((w) => w.length >= 3 && !STOPWORDS.has(w));
+}
+
+function retrieveVerifiedChunks(
+  query: string,
+  userContext = '',
+): { chunk: ChunkWithMeta; score: number; keywordHits: number }[] {
+  const q = query.toLowerCase();
+  const gateText = `${userContext} ${query}`.toLowerCase();
+  const tokens = Array.from(new Set(contentWords(query)));
+
+  const qStems = new Set(contentWords(query).map(stem));
   const scored = chunks.map((chunk) => {
+    // Situation-specific passages (COVID, fire, SDR, miscarriage) only qualify when that situation is mentioned.
+    if (chunk.requiresAny && chunk.requiresAny.length > 0 && !chunk.requiresAny.some((t) => hasTerm(gateText, t))) {
+      return { chunk, score: 0, keywordHits: 0 };
+    }
     let score = 0;
-    const haystack = `${chunk.title} ${chunk.content}`.toLowerCase();
+    let keywordHits = 0;
+    // The question itself names this passage's situation (e.g. "COVID" + "mandi") → prefer it over the general passage.
+    if (chunk.requiresAny && chunk.requiresAny.some((t) => hasTerm(q, t))) score += 2;
     for (const kw of chunk.keywords) {
-      if (query.toLowerCase().includes(kw.toLowerCase())) {
-        score += 3;
+      // Phrase match, or same root word ("dimandikan" ~ "mandi", "registration" ~ "register").
+      if (hasTerm(q, kw) || (!kw.includes(' ') && kw.length >= 4 && qStems.has(stem(kw)))) {
+        const generic = GENERIC_TERMS.has(kw.toLowerCase());
+        score += generic ? 1 : 3;
+        if (!generic) keywordHits += 1;
       }
     }
+    const haystackStems = new Set(contentWords(`${chunk.title} ${chunk.content}`).map(stem));
     for (const tok of tokens) {
-      if (haystack.includes(tok)) {
-        score += 1;
-      }
+      if (haystackStems.has(stem(tok))) score += 1;
     }
-    return { chunk, score };
+    return { chunk, score, keywordHits };
   });
 
   return scored
     .filter((item) => allowlistedDomains.includes(safeHost(item.chunk.sourceUrl)))
-    .filter((item) => item.score >= 3)
+    // Must hit at least one specific keyword, or several real topic words — otherwise refuse.
+    .filter((item) => item.score >= 3 && (item.keywordHits >= 1 || item.score >= 4))
     .sort((a, b) => b.score - a.score)
     .slice(0, 2);
 }
@@ -151,71 +204,71 @@ const FOLLOW_UPS: Record<string, { en: string[]; bm: string[] }> = {
     en: [
       'What is Borang JPN.LM02 and how do I get the official death certificate?',
       'What if the death at home was sudden with no medical history (SDR)?',
-      'Who performs the mandi jenazah and what items are needed?',
+      'Who can do the mandi jenazah and what items are needed?',
     ],
     bm: [
       'Apa itu Borang JPN.LM02 dan bagaimana nak dapatkan sijil kematian rasmi?',
       'Bagaimana kalau kematian di rumah berlaku secara mengejut tanpa sejarah perubatan (SDR)?',
-      'Siapa yang mandikan jenazah dan apa barang yang diperlukan?',
+      'Siapa boleh mandikan jenazah dan apa barang yang diperlukan?',
     ],
   },
   'sdr-sudden-death-report': {
     en: [
       'After forensic clearance, how do I get the burial permit (Borang JPN.LM02)?',
-      'What documents do I need to report a death at Balai Polis?',
+      'What must we avoid doing at the scene of a sudden death?',
       'Can family members assist with the mandi jenazah?',
     ],
     bm: [
       'Selepas kebenaran forensik, macam mana nak dapatkan permit mengubur (Borang JPN.LM02)?',
-      'Dokumen apa yang diperlukan untuk lapor kematian di Balai Polis?',
+      'Apa yang tidak boleh dilakukan di tempat kematian mengejut?',
       'Boleh ke ahli keluarga bantu mandikan jenazah?',
     ],
   },
   'jpn-death-cert': {
     en: [
       'What is the difference between Borang JPN.LM02 and the Sijil Kematian?',
-      'What documents do I need at the Balai Polis to start the process?',
-      'Is there a fee if I register the death after 7 working days?',
+      'What documents do I bring to JPN to get the Sijil Kematian?',
+      'Is registering the death free if done within 7 working days?',
     ],
     bm: [
       'Apa beza Borang JPN.LM02 dengan Sijil Kematian rasmi?',
-      'Dokumen apa yang perlu dibawa ke Balai Polis untuk mulakan proses?',
-      'Ada caj kalau daftar kematian selepas 7 hari bekerja?',
+      'Dokumen apa perlu dibawa ke JPN untuk dapatkan Sijil Kematian?',
+      'Adakah pendaftaran kematian percuma jika dibuat dalam 7 hari bekerja?',
     ],
   },
   'mandi-kafan-home': {
     en: [
       'What is the full mandi jenazah sequence (steps in order)?',
-      'Is tayammum allowed if the body cannot be washed with water?',
+      'Can family members help with the mandi jenazah?',
       'What are the kafan requirements for men versus women?',
     ],
     bm: [
       'Apa susunan lengkap mandi jenazah (langkah mengikut tertib)?',
-      'Boleh ke buat tayammum kalau jenazah tidak boleh dimandikan dengan air?',
+      'Boleh ke ahli keluarga bantu mandikan jenazah?',
       'Apa syarat kafan untuk lelaki berbanding perempuan?',
     ],
   },
   'covid-infectious-sop': {
     en: [
       'Who performs tayammum on the sealed body bag and how?',
-      'Can family members attend the solat jenazah for a COVID case?',
-      'What documents does the hospital provide instead of a police report?',
+      'How is solat jenazah done for a COVID case?',
+      'Do I need a police report for a COVID death in hospital?',
     ],
     bm: [
       'Siapa yang lakukan tayammum ke atas beg mayat yang terkedap dan bagaimana?',
-      'Boleh ke ahli keluarga hadir solat jenazah untuk kes COVID?',
-      'Dokumen apa yang hospital keluarkan sebagai ganti laporan polis?',
+      'Bagaimana solat jenazah dilakukan untuk kes COVID?',
+      'Perlu ke laporan polis untuk kematian COVID di hospital?',
     ],
   },
   'fire-rentung-forensic': {
     en: [
-      'How long does the forensic DNA matching process usually take?',
-      'What fiqh ruling applies when even tayammum is not possible?',
+      'Why does a rentung body need forensic DNA matching before release?',
+      'For a rentung body, what if even tayammum is not possible?',
       'Is a fire death victim considered syahid akhirat in Islam?',
     ],
     bm: [
-      'Berapa lama biasanya proses padanan DNA forensik mengambil masa?',
-      'Apa hukum fiqh kalau tayammum pun tidak mungkin dilakukan?',
+      'Kenapa jenazah rentung perlu padanan DNA forensik sebelum diserahkan?',
+      'Untuk jenazah rentung, bagaimana jika tayammum pun tidak dapat dilakukan?',
       'Adakah mangsa kebakaran dianggap syahid akhirat dalam Islam?',
     ],
   },
@@ -223,35 +276,35 @@ const FOLLOW_UPS: Record<string, { en: string[]; bm: string[] }> = {
     en: [
       'Does a COVID death victim still need mandi jenazah?',
       'Are the mandi and kafan steps different for a syahid akhirat?',
-      'What about a death from drowning — is tayammum used?',
+      'Does a drowning victim still get mandi and kafan?',
     ],
     bm: [
       'Adakah mangsa kematian COVID masih perlu dimandikan?',
       'Adakah langkah mandi dan kafan berbeza untuk syahid akhirat?',
-      'Bagaimana pula kematian akibat lemas — adakah tayammum digunakan?',
+      'Adakah mangsa lemas masih dimandikan dan dikafankan?',
     ],
   },
   'miscarriage-4-months': {
     en: [
       'What if the miscarriage happened before 4 months (before the soul is breathed in)?',
       'Is solat jenazah compulsory if the baby showed no sign of life?',
-      'Who performs the mandi for a miscarried baby at 4 months?',
+      'What if a miscarried baby at 4 months showed signs of life?',
     ],
     bm: [
       'Bagaimana kalau keguguran berlaku sebelum 4 bulan (sebelum roh ditiupkan)?',
       'Adakah solat jenazah wajib kalau bayi tidak menunjukkan tanda hidup?',
-      'Siapa yang mandikan bayi yang gugur pada usia 4 bulan?',
+      'Bagaimana jika bayi yang gugur pada usia 4 bulan menunjukkan tanda hidup?',
     ],
   },
   'hasten-burial': {
     en: [
       'What documents must be ready before burial can proceed?',
-      'What if a waris who lives far away has not arrived yet — must we wait?',
+      'Why should the burial be hastened?',
       'What are the steps immediately after death is confirmed at home?',
     ],
     bm: [
       'Dokumen apa yang perlu disediakan sebelum pengebumian boleh diteruskan?',
-      'Bagaimana kalau waris yang jauh belum sampai lagi — perlu tunggu ke?',
+      'Kenapa pengebumian perlu disegerakan?',
       'Apa langkah terus selepas kematian disahkan di rumah?',
     ],
   },
@@ -310,27 +363,126 @@ function sentencesOf(content: string): string[] {
     .filter(Boolean);
 }
 
-/** Deterministic zero-hallucination reply: pick the top chunk's points most relevant to the question. */
+/** Light BM/EN word normaliser so "dimandikan", "mandikan" and "mandi" (or "washed"/"wash") compare equal. */
+function stem(word: string): string {
+  let w = word.toLowerCase();
+  if (w.length > 5) w = w.replace(/^(memper|meng|mem|men|me|di|ber|ter|pe)/, '');
+  if (w.length > 5) w = w.replace(/(kannya|kan|nya|an|i)$/, '');
+  if (w.length > 4) w = w.replace(/(ing|ed|es|s)$/, '');
+  return w;
+}
+
+/** Small synonym groups so a BM question can match an EN point and vice versa. */
+const SYNONYMS: string[][] = [
+  ['mandi', 'wash', 'water', 'basuh', 'air'],
+  ['cium', 'kiss'],
+  ['buka', 'open'],
+  ['dokumen', 'document', 'bawa', 'bring', 'mykad'],
+  ['daftar', 'register', 'registration', 'pendaftaran'],
+  ['percuma', 'free', 'fee', 'caj', 'bayaran', 'yuran'],
+  ['kafan', 'shroud', 'lapis', 'layer'],
+  ['perempuan', 'women', 'woman', 'female', 'wanita'],
+  ['lelaki', 'men', 'man', 'male'],
+  ['solat', 'pray', 'prayer', 'sembahyang'],
+  ['keluarga', 'family', 'waris', 'relative', 'saudara', 'ibu', 'ayah', 'mak', 'bapa', 'anak', 'suami', 'isteri', 'mother', 'father', 'spouse', 'ahli'],
+  ['tunggu', 'wait', 'delay', 'lambat', 'lewat'],
+  ['segera', 'hasten', 'cepat', 'quick'],
+  ['polis', 'police', 'pdrm'],
+  ['tuntut', 'claim', 'release', 'serah'],
+  ['siapa', 'who', 'officer', 'pegawai', 'pasukan', 'team', 'kariah'],
+  ['hidup', 'life', 'alive', 'menangis', 'cry', 'bergerak', 'movement'],
+  ['forensik', 'forensic', 'dna', 'post-mortem', 'bedah'],
+  ['susunan', 'sequence', 'tertib', 'order', 'langkah', 'step', 'urutan'],
+  ['kubur', 'burial', 'bury', 'kebumi', 'pengebumian', 'cemetery'],
+];
+const SYN_INDEX = new Map<string, number>();
+SYNONYMS.forEach((group, i) => group.forEach((w) => SYN_INDEX.set(stem(w), i)));
+
+function conceptsOf(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const w of contentWords(text)) {
+    const st = stem(w);
+    out.add(st);
+    const g = SYN_INDEX.get(st);
+    if (g !== undefined) out.add(`#syn${g}`);
+  }
+  return out;
+}
+
+/** What kind of fact the user is asking for, when a specific detail is required. */
+function askedDetail(question: string): 'duration' | 'price' | null {
+  const q = question.toLowerCase();
+  if (/(berapa lama|how long|tempoh|duration|how many days|berapa hari)/.test(q)) return 'duration';
+  if (/(harga|price|cost|\bkos\b|berapa ringgit|\brm\s?\d|caj|bayaran|\bfee|yuran|charge)/.test(q)) return 'price';
+  return null;
+}
+
+function pointHasDetail(point: string, detail: 'duration' | 'price'): boolean {
+  const p = point.toLowerCase();
+  if (detail === 'duration')
+    return /(\d+\s*(hari|days?|jam|hours?|minggu|weeks?)|take days|beberapa hari|several days)/.test(p);
+  return /(percuma|\bfree\b|\brm\s?\d|caj|bayaran|\bfee)/.test(p);
+}
+
+/** Deterministic zero-hallucination reply: answer with the verified points that match THIS question. */
 function buildFallbackReply(topChunk: ChunkWithMeta, lang: 'bm' | 'en', question: string): string {
+  const disclaimer = lang === 'bm' ? DISCLAIMER_BM : DISCLAIMER_EN;
   const allPoints =
     (lang === 'bm' ? topChunk.pointsBm : topChunk.pointsEn)?.filter((p) => p && p.trim()) ||
     sentencesOf(topChunk.content);
 
-  // Score each point by how many question words (>3 chars) it contains.
-  const qWords = question.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3);
-  const scored = allPoints.map(p => {
-    const pl = p.toLowerCase();
-    const score = qWords.filter(w => pl.includes(w)).length;
-    return { p, score };
+  const qConcepts = conceptsOf(question);
+  const pointConcepts = allPoints.map((p) => conceptsOf(p));
+  // Rarer words count more: "sequence" (in 1 point) beats "mandi" (the topic, in many points).
+  const df = new Map<string, number>();
+  pointConcepts.forEach((pc) => pc.forEach((c) => df.set(c, (df.get(c) || 0) + 1)));
+  const scored = allPoints.map((p, idx) => {
+    let score = 0;
+    qConcepts.forEach((c) => {
+      if (pointConcepts[idx].has(c)) score += 1 / (df.get(c) || 1);
+    });
+    return { p, idx, score };
   });
 
-  // Take the 2–3 most relevant points; fall back to all if nothing scores.
-  const topPoints = scored.sort((a, b) => b.score - a.score).slice(0, 3).map(s => s.p);
-  const points = topPoints.length > 0 && topPoints.some(s => scored.find(x => x.p === s)!.score > 0)
-    ? topPoints
-    : allPoints;
+  // 1. The user asked for a specific detail (how long / how much). Never pretend another point answers it.
+  const detail = askedDetail(question);
+  if (detail) {
+    const withDetail = scored.filter((s) => pointHasDetail(s.p, detail)).sort((a, b) => b.score - a.score);
+    if (withDetail.length === 0) {
+      const related = [...scored].sort((a, b) => b.score - a.score)[0];
+      const gap =
+        lang === 'bm'
+          ? `Sumber rasmi Kifayah tidak menyatakan ${detail === 'duration' ? 'tempoh masa' : 'harga atau bayaran'} untuk perkara ini — sila semak dengan pihak berkenaan atau pegawai agama.`
+          : `Kifayah's verified source does not state the ${detail === 'duration' ? 'time taken' : 'price or cost'} for this — please check with the relevant office or a pegawai agama.`;
+      const lines = [`• ${gap}`];
+      if (related && related.score > 0) {
+        lines.push(`• ${lang === 'bm' ? 'Maklumat berkaitan' : 'Related verified info'}: ${related.p.trim()}`);
+      }
+      return `${lines.join('\n')}\n${disclaimer}`;
+    }
+    const rest = scored
+      .filter((s) => !withDetail.includes(s) && s.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 1);
+    return `${[...withDetail.slice(0, 2), ...rest].map((s) => `• ${s.p.trim()}`).join('\n')}\n${disclaimer}`;
+  }
 
-  const disclaimer = lang === 'bm' ? DISCLAIMER_BM : DISCLAIMER_EN;
+  // 2. Conditional passages ("It depends on… / If…") must stay whole and in order.
+  const isConditional = /^(it depends|bergantung)/i.test(allPoints[0] || '');
+  let points: string[];
+  if (isConditional) {
+    points = allPoints;
+  } else {
+    const best = [...scored].sort((a, b) => b.score - a.score || a.idx - b.idx);
+    if (best[0] && best[0].score > 0) {
+      // Directly relevant points first (best match leads), then the remaining steps in their original order.
+      const relevant = best.filter((s) => s.score > 0);
+      const others = scored.filter((s) => s.score === 0);
+      points = [...relevant, ...others].slice(0, 4).map((s) => s.p);
+    } else {
+      points = allPoints.slice(0, 4);
+    }
+  }
   return `${points.map((p) => `• ${p.trim()}`).join('\n')}\n${disclaimer}`;
 }
 
@@ -472,11 +624,29 @@ function buildScopeRefusal(chunk: ChunkWithMeta, lang: 'bm' | 'en'): string {
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as IncomingBody;
   const message = (body.message || '').trim();
-  const recentContext = (body.history || [])
-    .slice(-4)
-    .map((h) => h.text)
-    .join(' ');
-  const combined = `${recentContext} ${message}`.trim();
+  const history = body.history || [];
+
+  // The client sends the history INCLUDING the current message — drop it so it isn't counted twice.
+  const priorHistory =
+    history.length > 0 && history[history.length - 1].role === 'user' && history[history.length - 1].text.trim() === message
+      ? history.slice(0, -1)
+      : history;
+
+  // Context comes from the USER's own recent messages only. The bot's replies list many topics
+  // (e.g. the refusal message) and would otherwise leak keywords into the next question.
+  const priorUserTexts = priorHistory.filter((h) => h.role === 'user').map((h) => h.text);
+  const recentUserContext = priorUserTexts.slice(-2).join(' ');
+
+  // If the bot just asked a clarifying question, the user's reply (often a chip) only adds the situation.
+  // Merge it with the ORIGINAL question so we answer what they actually asked.
+  const lastAssistant = [...priorHistory].reverse().find((h) => h.role === 'assistant');
+  const answeringClarification =
+    !!lastAssistant &&
+    /^(Saluran laporan dan hukum fiqh|Because Malaysian reporting channels)/.test(lastAssistant.text.trim());
+  const originalQuestion = answeringClarification ? priorUserTexts[priorUserTexts.length - 1] : '';
+  const question = originalQuestion ? `${originalQuestion} — ${message}` : message;
+
+  const combined = `${recentUserContext} ${message}`.trim();
 
   // Respect the user's selected EN/MAL toggle when provided; otherwise detect from message.
   const lang: 'bm' | 'en' =
@@ -555,7 +725,7 @@ export async function POST(req: Request) {
   // Retrieve against the CURRENT message only — using `combined` bleeds previous
   // question keywords into scoring, causing the same chunk (and same answer) to win
   // for follow-up questions on a different topic.
-  const matches = retrieveVerifiedChunks(message);
+  const matches = retrieveVerifiedChunks(question, recentUserContext);
 
   trace.push({
     step: 'fetch_verified_sources',
@@ -600,7 +770,7 @@ export async function POST(req: Request) {
       .map((e) => e.source)
       .join('; ')}).`,
   });
-  if (isOutOfScope(message, topChunk)) {
+  if (isOutOfScope(question, topChunk)) {
     const scopeChips = lang === 'bm'
       ? ['Keguguran 4 bulan ke atas', ...chips.slice(0, 2)]
       : ['Miscarriage at 4 months or later', ...chips.slice(0, 2)];
@@ -620,7 +790,7 @@ export async function POST(req: Request) {
   }
 
   // Step 5: 3-Tier Resilient Grounded Synthesis (Gemini -> Local LLM -> Deterministic Verified Fallback)
-  const geminiResult = await synthesizeWithGemini(message, evidence, lang);
+  const geminiResult = await synthesizeWithGemini(question, evidence, lang);
   let reply: string | null = null;
   let engine: 'gemini' | 'local-llm' | 'verified-fallback' = 'gemini';
 
@@ -645,13 +815,13 @@ export async function POST(req: Request) {
   }
 
   if (!reply) {
-    reply = await synthesizeWithLocalLlm(message, evidence, lang);
+    reply = await synthesizeWithLocalLlm(question, evidence, lang);
     if (reply) engine = 'local-llm';
   }
 
   if (!reply) {
     engine = 'verified-fallback';
-    reply = buildFallbackReply(evidence[0], lang, message);
+    reply = buildFallbackReply(evidence[0], lang, question);
   } else {
     reply = ensureDisclaimer(reply, lang);
   }
@@ -703,9 +873,9 @@ export async function POST(req: Request) {
 
   const suggestions = suggestFollowUps(
     citedEvidence.map((e) => e.id),
-    message,
+    question,
     lang,
-    (body.history || []).filter(h => h.role === 'user').map(h => h.text),
+    priorUserTexts,
   );
 
   return NextResponse.json({ reply, citations, suggestions, trace, engine, lang });
