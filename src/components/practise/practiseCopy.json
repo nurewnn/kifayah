@@ -1,0 +1,264 @@
+{
+  "natural-home": [
+    "Death at home",
+    "Kematian di rumah",
+    "A relative with a chronic illness dies at home in Shah Alam at 3 am. No experienced family member is nearby.",
+    "Ahli keluarga yang menghidap penyakit kronik meninggal dunia di rumah di Shah Alam pada pukul tiga pagi. Tiada ahli keluarga berpengalaman berdekatan.",
+    "Obtain the burial permit before arranging washing and shrouding with the local mosque.",
+    "Dapatkan permit mengubur sebelum mengatur urusan mandi dan kafan bersama masjid kariah."
+  ],
+  "infectious-covid": [
+    "Infectious disease (COVID-19)",
+    "Penyakit berjangkit (COVID-19)",
+    "A hospital in Selangor calls to say that a family member admitted with COVID-19 has died.",
+    "Hospital di Selangor memaklumkan bahawa ahli keluarga yang dirawat kerana COVID-19 telah meninggal dunia.",
+    "Follow the hospital team's instructions for dry purification over the sealed bag.",
+    "Ikut arahan pasukan hospital tentang tayamum di atas beg yang tertutup."
+  ],
+  "fire-rentung": [
+    "Death in a fire",
+    "Kematian akibat kebakaran",
+    "After a house fire in Klang, firefighters recover a family member with severe burns.",
+    "Selepas kebakaran rumah di Klang, anggota bomba menemui jenazah ahli keluarga yang mengalami kesan kebakaran teruk.",
+    "Allow time for forensic identification. Ask about dry purification if washing is impossible.",
+    "Beri masa untuk pengecaman forensik. Rujuk petugas tentang tayamum jika jenazah tidak dapat dimandikan."
+  ],
+  "a1": [
+    "3:05 am · First response",
+    "3.05 pagi · Tindakan awal",
+    "What should the family do first?",
+    "Apakah tindakan pertama keluarga?",
+    "Relatives want to call the mosque van before a doctor confirms the death.",
+    "Saudara-mara mahu memanggil van masjid sebelum doktor mengesahkan kematian."
+  ],
+  "a2": [
+    "4:15 am · Police station",
+    "4.15 pagi · Balai polis",
+    "Where should you take the doctor's letter, and what else will you need?",
+    "Ke manakah surat doktor perlu dibawa dan apakah dokumen lain yang diperlukan?",
+    "A cousin suggests taking a photo of the identity card.",
+    "Sepupu mencadangkan supaya membawa gambar kad pengenalan sahaja."
+  ],
+  "a3": [
+    "Within seven working days · Registration",
+    "Dalam tujuh hari bekerja · Pendaftaran",
+    "Is form JPN.LM02 the official death certificate?",
+    "Adakah borang JPN.LM02 sijil kematian rasmi?",
+    "The family needs documents for banking, inheritance and retirement savings.",
+    "Keluarga memerlukan dokumen untuk urusan bank, pusaka dan simpanan persaraan."
+  ],
+  "b1": [
+    "First hour · Hospital",
+    "Jam pertama · Hospital",
+    "Relatives want to wash the deceased at home. How do you respond?",
+    "Saudara-mara mahu memandikan jenazah di rumah. Apakah tindakan anda?",
+    "The family hopes to gather at home as usual.",
+    "Keluarga berharap dapat berkumpul di rumah seperti biasa."
+  ],
+  "b2": [
+    "Second hour · Farewell and prayer",
+    "Jam kedua · Penghormatan terakhir dan solat",
+    "A sibling asks to open the sealed bag for a farewell kiss. What should you do?",
+    "Adik mahu membuka beg jenazah untuk mencium arwah buat kali terakhir. Apakah tindakan anda?",
+    "The family is grieving at the hospital mortuary.",
+    "Keluarga sedang berduka di bilik mayat hospital."
+  ],
+  "c1": [
+    "First hour · Forensic transfer",
+    "Jam pertama · Pemindahan forensik",
+    "Why does this case follow a different process?",
+    "Mengapakah kes ini memerlukan proses yang berbeza?",
+    "Neighbours suggest calling the mosque van. The family hopes for burial this afternoon.",
+    "Jiran mencadangkan supaya memanggil van masjid. Keluarga berharap pengebumian dapat dilakukan petang ini."
+  ],
+  "c2": [
+    "After release · Ritual purification",
+    "Selepas pelepasan jenazah · Penyucian",
+    "Under the Shafi‘i school, what happens if washing would damage severely burned tissue?",
+    "Menurut mazhab Syafi‘i, apakah pilihan jika air boleh merosakkan tisu jenazah yang rentung?",
+    "The family is worried about omitting the washing.",
+    "Keluarga bimbang jika jenazah tidak dimandikan."
+  ],
+  "a1-wrong": [
+    "Call the mosque van immediately.",
+    "Panggil van masjid dengan segera.",
+    "Burial arrangements may be delayed without medical confirmation and a burial permit.",
+    "Urusan pengebumian boleh tertangguh tanpa pengesahan kematian dan permit mengubur.",
+    "Call 999 or a nearby clinic or hospital for medical confirmation.",
+    "Hubungi 999 atau klinik atau hospital berdekatan untuk mendapatkan pengesahan kematian."
+  ],
+  "a1-right": [
+    "Call 999 or a nearby clinic or hospital for confirmation of death.",
+    "Hubungi 999 atau klinik atau hospital berdekatan untuk mendapatkan pengesahan kematian.",
+    "The doctor's letter allows the family to apply for the burial permit.",
+    "Surat doktor membolehkan keluarga memohon permit mengubur.",
+    "Avoid disturbing the scene of a sudden or unexplained death.",
+    "Elakkan mengubah keadaan tempat kejadian jika kematian berlaku secara mengejut atau puncanya tidak diketahui."
+  ],
+  "a2-wrong": [
+    "Take only a photo of the identity card.",
+    "Bawa gambar kad pengenalan sahaja.",
+    "Missing original documents can mean another trip.",
+    "Anda mungkin perlu datang semula jika dokumen asal tidak dibawa.",
+    "Bring the deceased's original identity card, the informant's card and a copy, the doctor's letter and the medical record book.",
+    "Bawa MyKad asal si mati, MyKad asal dan salinan milik pemaklum, surat doktor dan buku rekod perubatan."
+  ],
+  "a2-right": [
+    "Bring the original identity cards, medical record book and doctor's letter to the police station.",
+    "Bawa MyKad asal, buku rekod perubatan dan surat doktor ke balai polis.",
+    "The burial permit allows arrangements with the mosque and cemetery to proceed.",
+    "Permit mengubur membolehkan urusan bersama masjid dan tanah perkuburan diteruskan.",
+    "Keep a copy of JPN.LM02 for the cemetery caretaker.",
+    "Simpan salinan JPN.LM02 untuk penjaga tanah perkuburan."
+  ],
+  "a3-wrong": [
+    "Yes, the permit is the final certificate.",
+    "Ya, permit itu ialah sijil kematian rasmi.",
+    "Financial and inheritance matters require the official certificate. Late registration involves additional steps.",
+    "Urusan kewangan dan pusaka memerlukan sijil rasmi. Pendaftaran lewat melibatkan langkah tambahan.",
+    "Take the permit and both identity cards to the National Registration Department within seven working days.",
+    "Bawa permit dan kedua-dua MyKad ke Jabatan Pendaftaran Negara dalam tujuh hari bekerja."
+  ],
+  "a3-right": [
+    "No. Take JPN.LM02 and the original identity cards to the National Registration Department within seven working days.",
+    "Tidak. Bawa JPN.LM02 dan MyKad asal ke Jabatan Pendaftaran Negara dalam tujuh hari bekerja.",
+    "The official certificate is issued free for financial and inheritance matters.",
+    "Sijil rasmi dikeluarkan secara percuma untuk urusan kewangan dan pusaka.",
+    "Keep copies for financial institutions.",
+    "Simpan salinan untuk institusi kewangan."
+  ],
+  "b1-wrong": [
+    "Insist on taking the deceased home for washing.",
+    "Berkeras mahu membawa jenazah pulang untuk dimandikan.",
+    "Home washing in this scenario conflicts with the hospital's infection controls.",
+    "Dalam situasi ini, memandikan jenazah di rumah bercanggah dengan kawalan jangkitan hospital.",
+    "Follow the hospital procedure for dry purification over the sealed outer bag.",
+    "Ikut tatacara hospital bagi tayamum di atas beg luar yang tertutup."
+  ],
+  "b1-right": [
+    "Follow hospital procedures and leave dry purification over the sealed bag to trained staff.",
+    "Ikut tatacara hospital dan serahkan tayamum di atas beg tertutup kepada petugas terlatih.",
+    "This fulfils the communal duty while protecting the family.",
+    "Tindakan ini menunaikan fardu kifayah sambil melindungi keluarga.",
+    "Explain gently why dry purification replaces washing in this situation.",
+    "Terangkan dengan lembut sebab tayamum menggantikan mandi dalam keadaan ini."
+  ],
+  "b2-wrong": [
+    "Open the face section briefly while wearing a mask.",
+    "Buka bahagian muka sebentar sambil memakai pelitup muka.",
+    "Opening the sealed bag breaches hospital protocols and exposes relatives to risk.",
+    "Membuka beg tertutup melanggar tatacara hospital dan mendedahkan keluarga kepada risiko.",
+    "Keep the bag sealed and offer prayers. Relatives far away may offer the funeral prayer in absentia.",
+    "Biarkan beg tertutup dan berdoalah. Ahli keluarga yang jauh boleh menunaikan solat ghaib."
+  ],
+  "b2-right": [
+    "Keep the bag sealed and follow hospital guidance for the funeral prayer.",
+    "Biarkan beg tertutup dan ikut panduan hospital untuk solat jenazah.",
+    "The family honours the deceased while protecting everyone present.",
+    "Keluarga menghormati arwah sambil menjaga keselamatan mereka yang hadir.",
+    "The funeral prayer is still offered, with hope for the reward of martyrdom in the hereafter.",
+    "Solat jenazah tetap ditunaikan dengan harapan arwah memperoleh ganjaran syahid akhirat."
+  ],
+  "c1-wrong": [
+    "Take the deceased directly to the prayer hall for washing and burial.",
+    "Bawa jenazah terus ke surau untuk dimandikan dan dikebumikan.",
+    "The hospital forensic unit must complete its investigation before release.",
+    "Unit forensik hospital perlu menyelesaikan siasatan sebelum jenazah dilepaskan.",
+    "Cooperate with firefighters, police and forensic officers on identification.",
+    "Beri kerjasama kepada bomba, polis dan pegawai forensik untuk pengecaman."
+  ],
+  "c1-right": [
+    "Allow firefighters and police to arrange forensic examination and DNA identification.",
+    "Benarkan bomba dan polis mengatur pemeriksaan forensik dan pengecaman DNA.",
+    "Identification may take days. The family can provide samples and plan accordingly.",
+    "Pengecaman mungkin mengambil masa beberapa hari. Keluarga boleh memberikan sampel dan merancang urusan seterusnya.",
+    "Collect the deceased from the forensic unit after clearance.",
+    "Tuntut jenazah daripada unit forensik selepas mendapat pelepasan."
+  ],
+  "c2-wrong": [
+    "Insist on washing regardless of the injuries.",
+    "Tetap mandikan jenazah tanpa mengambil kira kecederaan.",
+    "Water may damage the tissue and compromise the dignity of the deceased.",
+    "Air boleh merosakkan tisu dan menjejaskan kehormatan jenazah.",
+    "Use dry purification when washing would cause damage. Consult a religious officer if neither is possible.",
+    "Gunakan tayamum jika mandi boleh merosakkan jenazah. Rujuk pegawai agama jika kedua-duanya tidak dapat dilakukan."
+  ],
+  "c2-right": [
+    "Use dry purification, seek guidance if that too is impossible, then proceed with prayer and burial.",
+    "Lakukan tayamum, rujuk pegawai agama jika tayamum juga tidak dapat dilakukan, kemudian teruskan solat dan pengebumian.",
+    "The concession preserves the dignity of the deceased.",
+    "Kelonggaran ini menjaga kehormatan jenazah.",
+    "There is hope for the reward of martyrdom in the hereafter for those who die in a fire.",
+    "Mangsa kebakaran diharapkan mendapat ganjaran syahid akhirat."
+  ],
+  "kain-kafan": [
+    "White shroud",
+    "Kain kafan putih",
+    "Unsewn cloth used to wrap the deceased after washing.",
+    "Kain tanpa jahitan untuk membalut jenazah selepas dimandikan."
+  ],
+  "air-mutlak": [
+    "Basin of clean water",
+    "Besen air mutlak",
+    "Used for ritual washing when possible.",
+    "Digunakan untuk memandikan jenazah apabila keadaan mengizinkan.",
+    "In these scenarios, dry purification replaces washing.",
+    "Dalam situasi ini, tayamum menggantikan mandi."
+  ],
+  "daun-bidara": [
+    "Lote leaves and mild soap",
+    "Daun bidara dan sabun lembut",
+    "Used for cleansing during ritual washing.",
+    "Digunakan untuk membersihkan jenazah semasa mandi."
+  ],
+  "kapur-barus": [
+    "Camphor water",
+    "Air kapur barus",
+    "Used in the final rinse.",
+    "Digunakan semasa bilasan terakhir."
+  ],
+  "kapas-sarung-tangan": [
+    "Cotton and disposable gloves",
+    "Kapas dan sarung tangan pakai buang",
+    "Help preserve hygiene and dignity.",
+    "Membantu menjaga kebersihan dan kehormatan jenazah."
+  ],
+  "debu-tayammum": [
+    "Clean dust for dry purification",
+    "Debu suci untuk tayamum",
+    "Used when washing is prevented by infection controls or severe burns.",
+    "Digunakan apabila kawalan jangkitan atau kecederaan melecur teruk menghalang mandi.",
+    "For this home scenario, select items for washing.",
+    "Untuk situasi di rumah ini, pilih kelengkapan mandi."
+  ],
+  "m1": [
+    "Privacy and intention",
+    "Privasi dan niat",
+    "Provide privacy, cover the body from navel to knees and form the intention for washing.",
+    "Jaga privasi, tutup bahagian antara pusat dengan lutut dan berniat untuk memandikan jenazah."
+  ],
+  "m2": [
+    "Initial cleansing",
+    "Pembersihan awal",
+    "Wear gloves and gently remove impurities while keeping private areas covered.",
+    "Pakai sarung tangan dan bersihkan najis dengan lembut sambil menjaga aurat."
+  ],
+  "m3": [
+    "Ablution",
+    "Wuduk",
+    "Perform ablution gently without forcing water into the mouth or nose.",
+    "Wudukkan jenazah dengan lembut tanpa memaksa air masuk ke dalam mulut atau hidung."
+  ],
+  "m4": [
+    "Wash from the right",
+    "Basuh bermula dari sebelah kanan",
+    "Use water and lote leaves, starting on the right and washing an odd number of times until clean.",
+    "Gunakan air dan daun bidara, bermula dari sebelah kanan dengan bilangan basuhan ganjil sehingga bersih."
+  ],
+  "m5": [
+    "Final rinse and drying",
+    "Bilasan terakhir dan pengeringan",
+    "Rinse with camphor water, gently towel dry and proceed to shrouding.",
+    "Bilas dengan air kapur barus, keringkan perlahan-lahan dengan tuala dan teruskan pengafanan."
+  ]
+}
