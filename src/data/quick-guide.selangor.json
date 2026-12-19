@@ -20,29 +20,30 @@
         "Informant / waris original MyKad + copy",
         "Hospital / clinic medical book or chronic illness records",
         "Doctor's Surat Pengesahan Kematian",
-        "Borang JPN.LM02 (Permit Mengubur from Balai Polis)"
+        "Borang JPN.LM02 (Burial Permit from Balai Polis) — keep the blue copy"
       ],
       "actionSteps": [
         {
-          "phase": "1. Medical & Police (First Hours)",
+          "phase": "1. Confirm & Report (First Hours)",
           "items": [
-            "Call 999 or nearest clinic/hospital for official death confirmation letter.",
-            "Report to nearest Balai Polis with doctor's letter, both original MyKads, and medical book.",
-            "Collect Borang JPN.LM02 (Permit Mengubur)."
+            "Call 999 or the nearest clinic so a medical officer can confirm the death and give a death confirmation letter.",
+            "If the death was sudden or unexpected, police may need a post-mortem first.",
+            "Report at the nearest Balai Polis with the doctor's letter, both original MyKads and the medical records.",
+            "Collect Borang JPN.LM02 (Burial Permit) and keep the blue copy."
           ]
         },
         {
           "phase": "2. Masjid Kariah & Burial (JAIS)",
           "items": [
-            "Contact local masjid kariah / khairat kematian with JPN.LM02 ready.",
-            "Coordinate mandi, kafan, and solat jenazah (same-gender family/spouse may assist).",
-            "Hand a copy of Borang JPN.LM02 to the Penjaga Tanah Kubur."
+            "Contact your local masjid kariah / khairat kematian with JPN.LM02 ready.",
+            "Arrange mandi, kafan and solat jenazah (same-gender family or a spouse may help).",
+            "At the cemetery, hand a copy of JPN.LM02 to the Penjaga Tanah Kubur."
           ]
         },
         {
-          "phase": "3. Official Registration (Within 7 Working Days)",
+          "phase": "3. Official Registration (Within 7 Days)",
           "items": [
-            "Bring JPN.LM02 and original MyKads to JPN to collect the free official Sijil Kematian."
+            "Bring the JPN.LM02 blue copy and both original MyKads to any JPN branch for the free Sijil Kematian."
           ]
         }
       ],
@@ -59,13 +60,13 @@
       "documentsToPack": [
         "Deceased's MyKad & hospital admission records",
         "Waris original MyKad",
-        "Hospital death certification & release permit (no Balai Polis needed for standard hospital death)"
+        "Hospital death confirmation & Borang JPN.LM02 (issued by the hospital — no Balai Polis visit needed)"
       ],
       "actionSteps": [
         {
           "phase": "1. Hospital Containment (KKM SOP)",
           "items": [
-            "Do NOT request to bring a confirmed infectious body home for water washing.",
+            "Follow the hospital's current KKM SOP. Do not ask to bring the body home for water washing.",
             "Allow trained hospital/religious officers to perform tayammum over the outer body bag.",
             "Ensure family members do not open the sealed bag or coffin."
           ]
@@ -78,9 +79,9 @@
           ]
         },
         {
-          "phase": "3. Official Registration (Within 7 Working Days)",
+          "phase": "3. Official Registration (Within 7 Days)",
           "items": [
-            "Register at JPN with hospital death documents to obtain the official Sijil Kematian."
+            "Ask the hospital whether it has registered the death. If not, bring the JPN.LM02 blue copy and MyKads to JPN for the Sijil Kematian."
           ]
         }
       ],
@@ -112,14 +113,15 @@
           "phase": "2. Identification & Release",
           "items": [
             "Provide immediate family DNA reference samples promptly.",
-            "Inform the kariah that release depends on post-mortem and DNA confirmation (may take days)."
+            "Tell the kariah release may take several days (post-mortem + DNA match). This is normal, not a delay you caused."
           ]
         },
         {
           "phase": "3. Claim, Rites & Registration",
           "items": [
-            "Claim remains at the Forensic Unit once PDRM and forensic clearance are issued.",
-            "Confirm tayammum vs. mandi with hospital religious officer / ustaz, complete solat jenazah and burial, and register at JPN."
+            "Claim the remains at the Forensic Unit once PDRM and forensic clearance are issued.",
+            "Confirm tayammum or mandi with the hospital religious officer / ustaz.",
+            "Complete solat jenazah and burial, then register the death at JPN."
           ]
         }
       ],
