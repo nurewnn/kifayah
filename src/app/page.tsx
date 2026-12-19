@@ -27,10 +27,6 @@ export default function HomePage() {
             </h1>
             <p className="text-xs text-olive mt-0.5">Ready before it happens</p>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage-soft border border-sage/20 text-sage font-mono text-xs font-medium">
-            <span className="w-2 h-2 rounded-full bg-sage" />
-            Selangor · JAIS
-          </div>
         </div>
       </header>
 
