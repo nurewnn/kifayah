@@ -32,13 +32,14 @@ const UI = {
     title: 'Tanya Kifayah',
     subtitle: 'Tanya apa sahaja tentang pengurusan jenazah Islam di Malaysia',
     sourcesPill: 'Sumber Disahkan · JPN · PDRM · KKM · JAIS · Mufti WP',
-    placeholder: 'Tanya dalam BM atau English…',
+    placeholder: 'Tanya dalam Bahasa Melayu…',
     ariaInput: 'Tanya Kifayah',
     ariaSend: 'Hantar soalan',
     loading: 'Sedang menyemak sumber rasmi…',
     error: 'Masalah sambungan. Cuba lagi atau semak tab Panduan Pantas untuk langkah luar talian.',
     suggestionsLabel: 'Soalan berkaitan:',
     newChat: 'Soalan baru',
+    traceSteps: 'langkah',
     starters: [
       { label: 'Kena pergi balai polis ke?', icon: 'police' as const },
       { label: 'SOP beg mayat COVID-19', icon: 'covid' as const },
@@ -50,29 +51,22 @@ const UI = {
     title: 'Tanya Kifayah',
     subtitle: 'Ask anything about Malaysian Islamic funeral procedures',
     sourcesPill: 'Verified MY Sources · JPN · PDRM · KKM · JAIS · Mufti WP',
-    placeholder: 'Ask in BM or English…',
+    placeholder: 'Ask anything in English…',
     ariaInput: 'Ask Tanya Kifayah',
     ariaSend: 'Send question',
     loading: 'Checking official sources…',
     error: 'Connection issue detected. Please retry or check the Quick Guide tab for offline Selangor steps.',
     suggestionsLabel: 'Related questions:',
     newChat: 'New chat',
+    traceSteps: 'steps',
     starters: [
-      { label: 'Kena pergi balai polis ke?', icon: 'police' as const },
+      { label: 'Do I need to go to the police station?', icon: 'police' as const },
       { label: 'COVID-19 sealed body bag SOP', icon: 'covid' as const },
       { label: 'Steps for mandi & kafan', icon: 'mandi' as const },
-      { label: 'Fire death (rentung) ruling', icon: 'fire' as const },
+      { label: 'Fire death (severe burn) ruling', icon: 'fire' as const },
     ],
   },
 } as const;
-
-const BM_WORDS =
-  /(kena|boleh|ke|apa|macam|mana|saya|nak|tak|bila|berapa|kenapa|dekat|kat|untuk|dan|yang|ini|itu|ada|meninggal|ayah|mak|isteri|suami|anak|sudah|perlu)/gi;
-
-function detectClientLang(text: string): 'bm' | 'en' {
-  const hits = (text.match(BM_WORDS) || []).length;
-  return hits >= 2 ? 'bm' : 'en';
-}
 
 function KifayahStarEmblem() {
   return (
@@ -120,7 +114,6 @@ export default function TanyaTab() {
   const [messages, setMessages] = useState<ChatMessageWithLang[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [lastMsgLang, setLastMsgLang] = useState<'bm' | 'en'>(uiLang);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openTraceId, setOpenTraceId] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -155,7 +148,6 @@ export default function TanyaTab() {
     const nextHistory = [...messages, userMsg];
     setMessages(nextHistory);
     setInput('');
-    setLastMsgLang(detectClientLang(trimmed));
     setLoading(true);
 
     try {
@@ -164,6 +156,7 @@ export default function TanyaTab() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: trimmed,
+          preferredLang: uiLang,
           history: nextHistory.slice(-6).map((m) => ({ role: m.role, text: m.text })),
           prevCitationIds: (() => {
             const lastBot = [...messages]
@@ -356,7 +349,7 @@ export default function TanyaTab() {
                     >
                       <span className="inline-flex items-center gap-1.5">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        Agent Trace · {m.trace.length} steps · {m.engine ?? 'verified-fallback'}
+                        Agent Trace · {m.trace.length} {t.traceSteps} · {m.engine ?? 'verified-fallback'}
                       </span>
                       {openTraceId === m.id ? (
                         <ChevronUp className="w-3.5 h-3.5" />
@@ -460,7 +453,7 @@ export default function TanyaTab() {
           {loading && (
             <div className="rounded-2xl bg-linen border border-stoneLine p-3.5 text-sm text-olive flex items-center gap-2 shadow-sm">
               <Loader2 className="w-4 h-4 animate-spin text-sage" />
-              {lastMsgLang === 'bm' ? UI.bm.loading : UI.en.loading}
+              {t.loading}
             </div>
           )}
           <div ref={bottomRef} />

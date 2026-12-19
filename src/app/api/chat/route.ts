@@ -52,6 +52,7 @@ interface IncomingBody {
   history?: { role: string; text: string }[];
   prevCitationIds?: string[];
   prevReply?: string;
+  preferredLang?: 'bm' | 'en';
 }
 
 function detectContext(combinedText: string) {
@@ -69,7 +70,7 @@ function detectContext(combinedText: string) {
     /(faraid|pusaka|estate|inherit|divide|bahagi harta|wasiat|hibah|harta)/.test(lower) && !funeralTerms;
 
   const asksAmbiguousLocationDependent =
-    /(balai polis|polis|pdrm|permit|mandi|tayammum|claim|tuntut|apa patut buat|what should i do|step)/.test(
+    /(balai polis|polis|police|pdrm|permit|mandi|tayammum|claim|tuntut|apa patut buat|what should i do|step)/.test(
       lower,
     ) &&
     !hasHome &&
@@ -477,8 +478,11 @@ export async function POST(req: Request) {
     .join(' ');
   const combined = `${recentContext} ${message}`.trim();
 
-  // Language is decided by the CURRENT message only (not history).
-  const lang = detectLanguage(message);
+  // Respect the user's selected EN/MAL toggle when provided; otherwise detect from message.
+  const lang: 'bm' | 'en' =
+    body.preferredLang === 'bm' || body.preferredLang === 'en'
+      ? body.preferredLang
+      : detectLanguage(message);
 
   const trace: AgentTraceStep[] = [];
 
