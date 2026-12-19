@@ -8,7 +8,7 @@
 
 <p>
   <strong>Conf Muslim ’26 Hackathon</strong><br>
-  <em>Track 2 · Islamic Technology &amp; Gamified Learning</em>
+  <em>Track 3 · Bring Your Own Idea (Open Track)</em>
 </p>
 
 <p>

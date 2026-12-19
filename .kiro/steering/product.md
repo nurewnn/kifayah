@@ -3,7 +3,7 @@
 ## Product Identity
 - **Project:** Kifayah (from *fardhu kifayah*)
 - **Tagline:** We help young Malaysian Muslims master Islamic funeral procedures by practising real scenarios and verified steps before loss happens.
-- **Track:** Conf Muslim '26 · Track 2 (Islamic Technology & Gamified Learning — Interactive Preparedness Tool)
+- **Track:** Conf Muslim '26 · Track 3 (Bring Your Own Idea (Open Track) — Calm Interactive Preparedness Tool & Action Companion)
 - **Target User:** Young Malaysian Muslim adults who want to learn Islamic funeral procedures calmly before a loss happens, plus a quick real-life companion guide if needed.
 
 ## Non-Negotiable Religious & Tone Rules (Adab)
