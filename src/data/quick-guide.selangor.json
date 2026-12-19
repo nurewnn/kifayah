@@ -52,7 +52,7 @@
     },
     {
       "id": "infectious-covid",
-      "title": "Infectious Disease (COVID-19)",
+      "title": "Infectious Disease",
       "malayTitle": "Penyakit Berjangkit · SOP Hospital KKM",
       "leadAgency": "Hospital & Ministry of Health (KKM) → JPN",
       "purificationRule": "No water mandi · Tayammum over outermost sealed body bag · Never open bag/coffin.",
@@ -90,7 +90,7 @@
     },
     {
       "id": "fire-rentung",
-      "title": "Fire Death (Body Rentung)",
+      "title": "Death Caused by Fire",
       "malayTitle": "Kematian Kebakaran · Unit Forensik Hospital",
       "leadAgency": "Bomba & PDRM → Hospital Forensic Unit → Masjid Kariah → JPN",
       "purificationRule": "Tayammum replaces water mandi if deep burns risk detaching skin/flesh (confirm with ustaz).",

@@ -15,10 +15,54 @@
       "title": "Reporting a Natural Death at Home in Selangor (PDRM & Borang JPN.LM02)",
       "keywords": ["rumah", "home", "natural", "biasa", "polis", "balai", "pdrm", "permit", "mengubur", "jpn.lm02", "doktor", "999", "selangor", "dokumen", "mykad"],
       "content": "When a natural death occurs at home in Selangor, first call 999 or a nearby clinic/hospital so a medical officer can confirm the death and issue Surat Pengesahan Kematian. Next, a waris reports at the nearest Balai Polis bringing the doctor's confirmation letter, the deceased's original MyKad, the informant's original MyKad (and copy), and any medical book/records. PDRM issues Borang JPN.LM02 (Permit Mengubur). A copy of JPN.LM02 must be handed to the Penjaga Tanah Kubur before burial. If the death is sudden or unexplained without medical history, PDRM classifies it as Sudden Death Report (SDR) and transfers the body to the Hospital Forensic Unit first.",
+      "scopeNoteEn": "Covers natural (expected) deaths at home in Selangor that have a medical confirmation.",
+      "scopeNoteBm": "Meliputi kematian biasa (yang dijangka) di rumah di Selangor yang mempunyai pengesahan perubatan.",
+      "notCovered": [],
+      "pointsEn": [
+        "Call 999 or a nearby clinic/hospital first so a medical officer confirms the death and issues Surat Pengesahan Kematian.",
+        "A waris then reports at the nearest Balai Polis with the doctor's letter, both original MyKads, and any medical records.",
+        "PDRM issues Borang JPN.LM02 (Permit Mengubur).",
+        "Hand a copy of JPN.LM02 to the Penjaga Tanah Kubur before burial.",
+        "A sudden or unexplained death without medical history becomes an SDR case sent to the Hospital Forensic Unit first."
+      ],
+      "pointsBm": [
+        "Panggil 999 atau klinik/hospital berdekatan supaya pegawai perubatan mengesahkan kematian dan mengeluarkan Surat Pengesahan Kematian.",
+        "Waris kemudian melapor di Balai Polis terdekat dengan surat doktor, MyKad asli kedua-dua pihak dan rekod perubatan.",
+        "PDRM mengeluarkan Borang JPN.LM02 (Permit Mengubur).",
+        "Serahkan salinan JPN.LM02 kepada Penjaga Tanah Kubur sebelum pengebumian.",
+        "Kematian mengejut tanpa sejarah perubatan diklasifikasi sebagai SDR dan dihantar ke Unit Forensik Hospital dahulu."
+      ],
       "source": "MyGovernment, PDRM & JPN Malaysia",
       "sourceRef": "Prosedur Kematian di Rumah & Borang JPN.LM02",
       "sourceUrl": "https://www.jpn.gov.my",
       "reviewedBy": "Verified against MY official portals"
+    },
+    {
+      "id": "sdr-sudden-death-report",
+      "category": "natural-home",
+      "state": "Selangor",
+      "title": "Sudden Unexplained Death at Home (SDR): Do Not Disturb the Scene",
+      "keywords": ["sdr", "sudden", "mengejut", "tiba-tiba", "tanpa sejarah", "no medical history", "tidak dikenali puncanya", "forensik", "forensic review", "usik", "jangan"],
+      "content": "When a death at home is sudden or unexplained and the deceased has no known chronic medical history, PDRM classifies the case as a Sudden Death Report (SDR). The family must not disturb or move the body or the surrounding scene. PDRM arranges transfer to the Hospital Forensic Unit for review first, and only after that clearance does the regular reporting path (Borang JPN.LM02 permit and burial) proceed.",
+      "scopeNoteEn": "Covers sudden or unexplained deaths at home with no known chronic medical history.",
+      "scopeNoteBm": "Meliputi kematian mengejut atau tidak dapat dijelaskan di rumah tanpa sejarah perubatan kronik yang diketahui.",
+      "notCovered": [],
+      "pointsEn": [
+        "A sudden, unexplained death at home with no known chronic medical history is classified as a Sudden Death Report (SDR).",
+        "Do not disturb or move the body or the surrounding scene.",
+        "PDRM arranges transfer to the Hospital Forensic Unit for review first.",
+        "Only after forensic clearance does the regular Borang JPN.LM02 permit and burial path proceed."
+      ],
+      "pointsBm": [
+        "Kematian mengejut atau tidak dapat dijelaskan di rumah tanpa sejarah perubatan kronik diklasifikasikan sebagai Sudden Death Report (SDR).",
+        "Jangan usik atau alihkan jenazah dan keadaan sekitar tempat kejadian.",
+        "PDRM menguruskan penghantaran ke Unit Forensik Hospital untuk semakan terlebih dahulu.",
+        "Hanya selepas kebenaran forensik barulah prosedur biasa (permit Borang JPN.LM02 dan pengebumian) diteruskan."
+      ],
+      "source": "PDRM & Jabatan Pendaftaran Negara (JPN)",
+      "sourceRef": "Sudden Death Report (SDR) & Prosedur Kematian Mengejut di Rumah",
+      "sourceUrl": "https://www.jpn.gov.my",
+      "reviewedBy": "Verified against PDRM & JPN portals"
     },
     {
       "id": "jpn-death-cert",
@@ -27,6 +71,21 @@
       "title": "Registering for the Official Sijil Kematian at JPN (7 Working Days)",
       "keywords": ["jpn", "sijil", "kematian", "death", "certificate", "daftar", "7 hari", "days", "pusaka", "kwsp", "bank", "percuma", "free"],
       "content": "Borang JPN.LM02 (Permit Mengubur) is NOT the official Death Certificate. In Peninsular Malaysia, the waris must visit any Jabatan Pendaftaran Negara (JPN) branch within 7 working days of the death with Borang JPN.LM02 and the original MyKads of the deceased and informant to obtain the official Sijil Kematian. Standard registration within 7 working days is free and is required for pusaka, KWSP, takaful, and bank closure.",
+      "scopeNoteEn": "Covers official death certificate (Sijil Kematian) registration at JPN in Peninsular Malaysia.",
+      "scopeNoteBm": "Meliputi pendaftaran sijil kematian rasmi (Sijil Kematian) di JPN di Semenanjung Malaysia.",
+      "notCovered": [],
+      "pointsEn": [
+        "Borang JPN.LM02 (Permit Mengubur) is NOT the official Death Certificate.",
+        "The waris must visit any JPN branch within 7 working days of the death.",
+        "Bring Borang JPN.LM02 and the original MyKads of the deceased and informant to obtain the official Sijil Kematian.",
+        "Registration within 7 working days is free and required for pusaka, KWSP, takaful, and bank closure."
+      ],
+      "pointsBm": [
+        "Borang JPN.LM02 (Permit Mengubur) BUKAN Sijil Kematian rasmi.",
+        "Waris perlu ke mana-mana cawangan JPN dalam tempoh 7 hari bekerja selepas kematian.",
+        "Bawa Borang JPN.LM02 dan MyKad asli si mati serta pengadu untuk mendapatkan Sijil Kematian rasmi.",
+        "Pendaftaran dalam 7 hari bekerja adalah percuma dan diperlukan untuk pusaka, KWSP, takaful dan penutupan akaun bank."
+      ],
       "source": "Jabatan Pendaftaran Negara (JPN)",
       "sourceRef": "Pendaftaran Kematian Biasa Semenanjung Malaysia",
       "sourceUrl": "https://www.jpn.gov.my",
@@ -39,6 +98,21 @@
       "title": "Normal Mandi Jenazah, Family Participation & Kafan Kit (Selangor)",
       "keywords": ["mandi", "kafan", "kain", "bidara", "kapur barus", "keluarga", "family", "waris", "kariah", "masjid", "wuduk", "istinja", "barang", "kit"],
       "content": "For a normal natural death without physical or infection uzur, the jenazah receives normal water mandi and kafan (3 white layers for men, 5 layers for women). Same-gender close family members or a spouse are encouraged to assist gently alongside the masjid kariah/JAIS team. Key items include clean water (air mutlak), daun bidara or mild soap, camphor (kapur barus) for the final rinse, cotton, gloves, and kain kafan. Follow the Sunnah sequence: privacy and niat, gentle istinja', wuduk, washing right side first in odd counts (3/5/7), and final kapur barus rinse.",
+      "scopeNoteEn": "Covers mandi jenazah and kafan procedure for normal natural deaths without physical or infection uzur.",
+      "scopeNoteBm": "Meliputi prosedur mandi jenazah dan kafan untuk kematian biasa tanpa uzur fizikal atau jangkitan.",
+      "notCovered": [],
+      "pointsEn": [
+        "Without physical or infection uzur, the jenazah receives normal water mandi and kafan (3 white layers for men, 5 for women).",
+        "Same-gender close family members or a spouse may assist gently alongside the masjid kariah/JAIS team.",
+        "Key items: clean water (air mutlak), daun bidara or mild soap, camphor (kapur barus), cotton, gloves, and kain kafan.",
+        "Follow the Sunnah sequence: privacy and niat, gentle istinja', wuduk, right side first in odd counts (3/5/7), final kapur barus rinse."
+      ],
+      "pointsBm": [
+        "Tanpa uzur fizikal atau jangkitan, jenazah dimandikan secara biasa dengan air dan dikafankan (3 lapis untuk lelaki, 5 lapis untuk perempuan).",
+        "Ahli keluarga terdekat sama jantina atau suami/isteri digalakkan membantu bersama pasukan kariah masjid/JAIS.",
+        "Barang utama: air mutlak, daun bidara atau sabun lembut, kapur barus untuk bilasan akhir, kapas, sarung tangan dan kain kafan.",
+        "Ikut susunan Sunnah: tutup aurat dan niat, istinja' perlahan, wuduk, basuh bahagian kanan dahulu secara ganjil (3/5/7), bilasan kapur barus akhir."
+      ],
       "source": "Jabatan Mufti Negeri Selangor & JAIS",
       "sourceRef": "Garis Panduan Pengurusan Jenazah Islam Selangor",
       "sourceUrl": "https://www.muftiselangor.gov.my",
@@ -51,6 +125,23 @@
       "title": "Infectious Disease (COVID-19) Jenazah SOP: Tayammum & Sealed Bag",
       "keywords": ["covid", "berjangkit", "infectious", "hospital", "kkm", "beg", "bag", "buka", "open", "cium", "kiss", "tayammum", "keranda", "coffin", "sealed", "wabak"],
       "content": "Under KKM's COVID-19 and hospital Muslim jenazah SOP, a confirmed infectious deceased is NOT brought home and is NOT washed with water. Instead, trained hospital/religious officers perform tayammum over the outermost sealed body bag. Family members must NOT open the sealed body bag or coffin for viewing or kissing. Because the death occurred under hospital care, the hospital certifies the death directly (no Balai Polis report needed unless forensic). Solat jenazah is performed over the sealed jenazah, and distant relatives may perform solat jenazah ghaib.",
+      "scopeNoteEn": "Covers Malaysian KKM/hospital SOP for confirmed infectious disease deaths (e.g. COVID-19).",
+      "scopeNoteBm": "Meliputi SOP KKM/hospital Malaysia untuk kematian akibat penyakit berjangkit yang disahkan (cth. COVID-19).",
+      "notCovered": [],
+      "pointsEn": [
+        "A confirmed infectious deceased is NOT brought home and NOT washed with water.",
+        "Trained hospital/religious officers perform tayammum over the outermost sealed body bag.",
+        "Family members must NOT open the sealed body bag or coffin for viewing or kissing.",
+        "The hospital certifies the death directly; no Balai Polis report is needed unless forensic.",
+        "Solat jenazah is performed over the sealed jenazah; distant relatives may perform solat jenazah ghaib."
+      ],
+      "pointsBm": [
+        "Jenazah yang disahkan berjangkit TIDAK dibawa pulang dan TIDAK dimandikan dengan air.",
+        "Pegawai hospital/pegawai agama terlatih melakukan tayammum di atas beg mayat terkedap paling luar.",
+        "Ahli keluarga TIDAK boleh membuka beg mayat atau keranda yang terkedap untuk melihat atau mencium.",
+        "Hospital mengesahkan kematian terus; tiada laporan Balai Polis diperlukan kecuali kes forensik.",
+        "Solat jenazah dilakukan ke atas jenazah yang masih terkedap; sanak jauh boleh solat jenazah ghaib."
+      ],
       "source": "Kementerian Kesihatan Malaysia (KKM) & Pejabat Mufti WP",
       "sourceRef": "Garis Panduan Pengurusan Jenazah COVID-19 & SOP HMI",
       "sourceUrl": "https://www.moh.gov.my",
@@ -63,6 +154,23 @@
       "title": "Fire Death (Body Rentung): Forensic DNA Match & Tayammum Ruling",
       "keywords": ["kebakaran", "fire", "rentung", "terbakar", "burn", "bomba", "forensik", "forensic", "dna", "post-mortem", "bedah siasat", "tayammum", "claim", "tuntut"],
       "content": "A fire fatality is treated as a police/forensic case. Bomba and PDRM transfer the body to the Hospital Forensic Unit for mandatory post-mortem and, when visually unidentifiable, family DNA matching before release (which can take days). Under Mazhab Syafi'i (Pejabat Mufti Wilayah Persekutuan), if severe third-degree burns mean pouring water would cause skin or flesh to detach, water mandi is replaced with tayammum. If physical condition makes even tayammum impossible, both duties are lifted. Solat jenazah and burial proceed once PDRM and forensics authorize release.",
+      "scopeNoteEn": "Covers fire fatalities where the body is severely burned (rentung), handled as a police/forensic case.",
+      "scopeNoteBm": "Meliputi kematian akibat kebakaran di mana jenazah terbakar teruk (rentung), dikendalikan sebagai kes polis/forensik.",
+      "notCovered": [],
+      "pointsEn": [
+        "It depends on the severity of burns and whether identification is possible.",
+        "If severe third-degree burns would cause skin or flesh to detach when washing: water mandi is replaced with tayammum (Mazhab Syafi'i, Pejabat Mufti WP).",
+        "If even tayammum is physically impossible: both mandi and tayammum duties are lifted.",
+        "A fire fatality is a police/forensic case — Bomba and PDRM transfer the body to the Hospital Forensic Unit; mandatory post-mortem and DNA matching if visually unidentifiable.",
+        "Solat jenazah and burial proceed once PDRM and forensics authorize release."
+      ],
+      "pointsBm": [
+        "Bergantung kepada keterukan lecuran dan sama ada pengenalan jenazah dapat dilakukan.",
+        "Jika lecur tahap ketiga menyebabkan kulit atau daging tanggal semasa dibasuh: mandi air digantikan dengan tayammum (Mazhab Syafi'i, Pejabat Mufti WP).",
+        "Jika tayammum juga mustahil secara fizikal: kedua-dua kewajipan mandi dan tayammum digugurkan.",
+        "Mangsa kebakaran adalah kes polis/forensik — Bomba dan PDRM menghantar jenazah ke Unit Forensik Hospital; bedah siasat wajib dan padanan DNA jika tidak dapat dikenal pasti.",
+        "Solat jenazah dan pengebumian diteruskan setelah PDRM dan forensik membenarkan penyerahan jenazah."
+      ],
       "source": "MOH Forensic Guide & Pejabat Mufti Wilayah Persekutuan",
       "sourceRef": "Al-Kafi li al-Fatawi · Pengurusan Jenazah Terbakar / Rentung",
       "sourceUrl": "https://muftiwp.gov.my",
@@ -75,6 +183,19 @@
       "title": "Syahid Akhirat (Drowning, Fire, Childbirth, Epidemic)",
       "keywords": ["syahid", "akhirat", "lemas", "drowning", "bersalin", "childbirth", "wabak", "solat jenazah"],
       "content": "Muslims who die from drowning, fire, childbirth, or epidemics are categorised as syahid akhirat (earning martyr reward in the Hereafter), NOT battlefield syahid dunia. Therefore, in this world their jenazah still receives mandi (or tayammum if uzur applies), kafan, solat jenazah, and burial as normal.",
+      "scopeNoteEn": "Covers the fiqh category of syahid akhirat for deaths from drowning, fire, childbirth, or epidemics.",
+      "scopeNoteBm": "Meliputi kategori fiqh syahid akhirat bagi kematian akibat lemas, kebakaran, bersalin atau wabak.",
+      "notCovered": [],
+      "pointsEn": [
+        "Muslims who die from drowning, fire, childbirth, or epidemics are categorised as syahid akhirat.",
+        "This earns martyr reward in the Hereafter; it is NOT battlefield syahid dunia.",
+        "In this world their jenazah still receives mandi (or tayammum if uzur applies), kafan, solat jenazah, and normal burial."
+      ],
+      "pointsBm": [
+        "Orang Islam yang meninggal akibat lemas, kebakaran, bersalin atau wabak dikategorikan sebagai syahid akhirat.",
+        "Ia mendapat pahala syahid di akhirat, BUKAN syahid dunia di medan perang.",
+        "Di dunia ini jenazah mereka tetap dimandikan (atau tayammum jika uzur), dikafankan, disolatkan dan dikebumikan seperti biasa."
+      ],
       "source": "Pejabat Mufti Wilayah Persekutuan",
       "sourceRef": "Al-Kafi li al-Fatawi · Pengurusan Jenazah Syahid Akhirat",
       "sourceUrl": "https://muftiwp.gov.my",
@@ -87,6 +208,26 @@
       "title": "Miscarriage at 4 Months (120 Days+)",
       "keywords": ["gugur", "keguguran", "miscarriage", "janin", "fetus", "4 bulan", "120 hari", "roh"],
       "content": "At 4 months (120 days) of pregnancy, the soul has been breathed into the fetus. Per Pejabat Mufti Wilayah Persekutuan (Mazhab Syafi'i): if the baby showed any sign of life (crying or movement) before passing, mandi, kafan, solat jenazah, and burial are all compulsory. If delivered with no sign of life, mandi, kafan, and burial are recommended (without solat jenazah).",
+      "scopeNoteEn": "Kifayah's verified source only covers miscarriage at 4 months (120 days) of pregnancy or later.",
+      "scopeNoteBm": "Sumber rasmi Kifayah hanya meliputi keguguran pada usia kandungan 4 bulan (120 hari) ke atas.",
+      "notCovered": [
+        "sebelum 4 bulan", "kurang 4 bulan", "bawah 4 bulan", "belum 4 bulan",
+        "sebelum 120 hari", "kurang 120 hari",
+        "before 4 months", "less than 4 months", "under 4 months", "before 120 days",
+        "early miscarriage", "awal kandungan", "sebelum roh ditiupkan", "before the soul"
+      ],
+      "pointsEn": [
+        "It depends on the gestational age and whether the baby showed any sign of life.",
+        "If 4 months (120 days) or more AND the baby showed any sign of life (crying or movement): mandi, kafan, solat jenazah, and burial are all compulsory.",
+        "If 4 months (120 days) or more but no sign of life: mandi, kafan, and burial are recommended (without solat jenazah).",
+        "If before 4 months: not covered in Kifayah's verified sources — please consult a pegawai agama."
+      ],
+      "pointsBm": [
+        "Bergantung kepada usia kandungan dan sama ada bayi menunjukkan tanda hidup.",
+        "Jika 4 bulan (120 hari) ke atas DAN bayi ada tanda hidup (menangis atau bergerak): mandi, kafan, solat jenazah dan pengebumian semuanya wajib.",
+        "Jika 4 bulan (120 hari) ke atas tetapi tiada tanda hidup: mandi, kafan dan pengebumian adalah sunat, tanpa solat jenazah.",
+        "Jika sebelum 4 bulan: tiada dalam sumber rasmi Kifayah — sila rujuk pegawai agama."
+      ],
       "source": "Pejabat Mufti Wilayah Persekutuan",
       "sourceRef": "Al-Kafi li al-Fatawi · Hukum Pengurusan Janin Gugur 4 Bulan",
       "sourceUrl": "https://muftiwp.gov.my",
@@ -99,6 +240,19 @@
       "title": "Islamic Principle: Hastening Burial (Menyegerakan Pengebumian)",
       "keywords": ["segera", "cepat", "lambat", "hasten", "delay", "tunggu", "waris", "sunnah", "fardhu kifayah"],
       "content": "In authentic Hadith (Sahih al-Bukhari and Muslim), Islam strongly urges hastening the funeral rites (menyegerakan pengurusan jenazah) once death is confirmed and legal clearances are met. Preparing beforehand prevents avoidable delays caused by confusion over reporting channels or documents, especially when experienced relatives are not nearby.",
+      "scopeNoteEn": "Covers the Islamic principle of hastening funeral rites after death is confirmed.",
+      "scopeNoteBm": "Meliputi prinsip Islam tentang menyegerakan urusan jenazah selepas kematian disahkan.",
+      "notCovered": [],
+      "pointsEn": [
+        "Authentic Hadith (Sahih al-Bukhari and Muslim) strongly urges hastening the funeral rites once death is confirmed.",
+        "Legal clearances must still be met before proceeding.",
+        "Preparing beforehand prevents avoidable delays over reporting channels or documents, especially without experienced relatives nearby."
+      ],
+      "pointsBm": [
+        "Hadith sahih (Sahih al-Bukhari dan Muslim) sangat menggalakkan menyegerakan pengurusan jenazah selepas kematian disahkan.",
+        "Kebenaran undang-undang tetap perlu dipenuhi sebelum meneruskannya.",
+        "Persiapan awal mengelakkan kelewatan akibat kekeliruan saluran laporan atau dokumen, lebih-lebih lagi tanpa sanak saudara berpengalaman berdekatan."
+      ],
       "source": "Jabatan Mufti Negeri Selangor & JAKIM",
       "sourceRef": "Adab Menyegerakan Pengurusan Jenazah",
       "sourceUrl": "https://www.muftiselangor.gov.my",

@@ -24,19 +24,6 @@ const config: Config = {
           soft: '#F7EAE5',
         },
       },
-      borderRadius: {
-        card: '20px',
-        pill: '9999px',
-      },
-      boxShadow: {
-        soft: '0 4px 16px rgba(26,36,33,0.08)',
-      },
-      transitionDuration: {
-        calm: '220ms',
-      },
-      fontSize: {
-        body: ['16px', '1.6'],
-      },
       fontFamily: {
         serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
         sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],

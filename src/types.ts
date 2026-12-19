@@ -52,15 +52,6 @@ export interface Scenario {
   steps: ScenarioStep[];
 }
 
-export interface EssentialNode {
-  scenarioId: CaseCategory;
-  title: string;
-  durationLabel: string;
-  source: string;
-  sourceRef: string;
-  primary: boolean;
-}
-
 export interface QuickGuideCase {
   id: CaseCategory;
   title: string;

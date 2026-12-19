@@ -237,6 +237,8 @@ export default function PractiseTab() {
         </h2>
         <p className="text-sm text-olive mt-1 leading-relaxed">
           {t("Choose a situation to practise funeral decisions and preparation in Selangor.", "Pilih satu situasi untuk berlatih membuat keputusan dan menyediakan kelengkapan pengurusan jenazah di Selangor.")}
+          Islam urges hastening the burial. Pick a situation below to practise the verified Selangor
+          steps and preparation items. There are no scores and no &quot;Game Over&quot;.
         </p>
       </section>
 
@@ -578,6 +580,7 @@ export default function PractiseTab() {
                 ) : (
                   <p className="text-xs text-sage font-semibold">
                     {t("Washing sequence complete. Well done.", "Urutan mandi selesai. Syabas!")}
+                    Mandi order complete. Well done.
                   </p>
                 )}
 
