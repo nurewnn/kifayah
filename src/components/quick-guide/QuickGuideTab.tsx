@@ -19,6 +19,7 @@ import {
   Landmark,
   MapPin,
   MessageCircle,
+  Phone,
   RotateCcw,
   Stethoscope,
 } from 'lucide-react';
@@ -28,7 +29,8 @@ import NearbyPlaces from './NearbyPlaces';
 
 const guides = rawGuide.guides as QuickGuideCase[];
 const STORAGE_KEY = 'kifayah_quick_guide_ticks_v1';
-const FOOTER_LINE = "Mazhab Syafi'i (Malaysia) · Rujuk pegawai agama untuk kes khas.";
+const CONTACT_KEY = 'kifayah_quick_guide_contact_v1';
+const FOOTER_LINE = "Mazhab Syafi'i (Malaysia) · Selangor (JAIS) · Rujuk pegawai agama untuk kes khas.";
 
 const CASE_META: Record<CaseCategory, { label: string; icon: typeof Home }> = {
   'natural-home': { label: 'At home', icon: Home },
@@ -123,11 +125,14 @@ export default function QuickGuideTab() {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [openOverride, setOpenOverride] = useState<Record<string, boolean>>({});
+  const [contact, setContact] = useState({ name: '', phone: '' });
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) setChecked(JSON.parse(saved));
+      const savedContact = localStorage.getItem(CONTACT_KEY);
+      if (savedContact) setContact(JSON.parse(savedContact));
     } catch {
       // Ignore storage errors in private browsing
     }
@@ -169,6 +174,20 @@ export default function QuickGuideTab() {
     });
   };
 
+  const updateContact = (field: 'name' | 'phone', value: string) => {
+    setContact((prev) => {
+      const next = { ...prev, [field]: value };
+      try {
+        localStorage.setItem(CONTACT_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+  const contactLine = [contact.name.trim(), contact.phone.trim()].filter(Boolean).join(' · ');
+  const telHref = contact.phone.replace(/[^\d+]/g, '');
+
   const resetProgress = () => {
     const next = { ...checked };
     allKeys.forEach((k) => delete next[k]);
@@ -187,6 +206,7 @@ export default function QuickGuideTab() {
       '',
       '*Who to contact*',
       agencies.join(' → '),
+      ...(contactLine ? [`Kariah / khairat: ${contactLine}`] : []),
       '',
       '*Purification*',
       guide.purificationRule,
@@ -284,6 +304,9 @@ ${guide.actionSteps
             <p className="inline-flex items-center gap-1 mt-2 text-sm text-linen/80">
               <MapPin className="w-4 h-4" /> Selangor
             </p>
+            <p className="mt-2 text-base text-linen/90 leading-snug">
+              Take a breath. Follow the steps in order and tick them off as you go.
+            </p>
           </div>
           <div className="relative w-[72px] h-[72px] shrink-0">
             <svg viewBox="0 0 36 36" className="w-[72px] h-[72px] -rotate-90" aria-hidden>
@@ -306,6 +329,14 @@ ${guide.actionSteps
             </span>
           </div>
         </div>
+
+        <a
+          href="tel:999"
+          className="w-full min-h-[48px] rounded-xl bg-terracotta text-linen text-base font-semibold flex items-center justify-center gap-2 hover:opacity-90 motion-safe:transition-opacity"
+        >
+          <Phone className="w-5 h-5" />
+          Emergency or unsure? Call 999
+        </a>
 
         <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Situation">
           {guides.map((g) => {
@@ -378,6 +409,42 @@ ${guide.actionSteps
         <div className="flex items-start gap-3 rounded-xl bg-terracotta-soft border border-terracotta/20 p-3">
           <Droplets className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
           <p className="text-base text-ink leading-snug">{guide.purificationRule}</p>
+        </div>
+      </section>
+
+      {/* KARIAH CONTACT: saved on this device only */}
+      <section className="rounded-2xl bg-linen border border-stoneLine p-4 space-y-3">
+        <div>
+          <h3 className="font-serif text-xl font-semibold text-ink">Your kariah / khairat contact</h3>
+          <p className="text-base text-olive mt-0.5">Save it now, while it is calm. Kept on this device only.</p>
+        </div>
+        <input
+          type="text"
+          value={contact.name}
+          onChange={(e) => updateContact('name', e.target.value)}
+          placeholder="Name or masjid, e.g. Masjid Al-Falah"
+          aria-label="Kariah or khairat contact name"
+          className="w-full min-h-[48px] rounded-xl border border-stoneLine bg-parchment px-3 text-base text-ink placeholder:text-olive/70"
+        />
+        <div className="flex gap-2">
+          <input
+            type="tel"
+            inputMode="tel"
+            value={contact.phone}
+            onChange={(e) => updateContact('phone', e.target.value)}
+            placeholder="Phone number"
+            aria-label="Kariah or khairat phone number"
+            className="flex-1 min-w-0 min-h-[48px] rounded-xl border border-stoneLine bg-parchment px-3 text-base text-ink placeholder:text-olive/70"
+          />
+          {telHref && (
+            <a
+              href={`tel:${telHref}`}
+              aria-label="Call saved kariah contact"
+              className="min-w-[48px] min-h-[48px] rounded-xl bg-sage text-linen flex items-center justify-center hover:bg-sage-dark motion-safe:transition-colors"
+            >
+              <Phone className="w-5 h-5" />
+            </a>
+          )}
         </div>
       </section>
 
