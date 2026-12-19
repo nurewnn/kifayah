@@ -11,6 +11,10 @@ import { Fragment, useEffect, useState } from 'react';
 import {
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ListChecks,
+  Footprints,
   Copy,
   Download,
   Droplets,
@@ -19,7 +23,9 @@ import {
   Landmark,
   MapPin,
   MessageCircle,
+  Phone,
   RotateCcw,
+  Send,
   Stethoscope,
 } from 'lucide-react';
 import rawGuide from '@/data/quick-guide.selangor.json';
@@ -28,7 +34,7 @@ import NearbyPlaces from './NearbyPlaces';
 
 const guides = rawGuide.guides as QuickGuideCase[];
 const STORAGE_KEY = 'kifayah_quick_guide_ticks_v1';
-const FOOTER_LINE = "Mazhab Syafi'i (Malaysia) · Rujuk pegawai agama untuk kes khas.";
+const CONTACT_KEY = 'kifayah_quick_guide_contact_v1';
 
 const CASE_META: Record<CaseCategory, { label: string; icon: typeof Home }> = {
   'natural-home': { label: 'At home', icon: Home },
@@ -36,14 +42,23 @@ const CASE_META: Record<CaseCategory, { label: string; icon: typeof Home }> = {
   'fire-rentung': { label: 'Fire', icon: Flame },
 };
 
+// Malaysia has no separate death hotline: MyGOV says to call 999 to have a death at home
+// confirmed (999 connects to the ambulance, police and fire services). A hospital death is
+// confirmed by the hospital, so no call button is shown for it.
+const CALL_LABEL: Record<CaseCategory, string | null> = {
+  'natural-home': 'Death at home? Call 999 to have it confirmed',
+  'infectious-covid': null,
+  'fire-rentung': 'Fire? Call 999 for Fire and Rescue and the police',
+};
+
 /* ---------- Document thumbnails (plain inline SVG, no imagery of the deceased) ---------- */
 
 type DocKind = 'id' | 'book' | 'letter' | 'form';
 
 function docKind(text: string): DocKind {
-  if (/mykad/i.test(text)) return 'id';
-  if (/medical book|illness records/i.test(text)) return 'book';
-  if (/surat|certification|letter/i.test(text)) return 'letter';
+  if (/mykad|\bics?\b/i.test(text)) return 'id';
+  if (/medical book|records/i.test(text)) return 'book';
+  if (/letter|certification|confirmation/i.test(text)) return 'letter';
   return 'form';
 }
 
@@ -123,11 +138,17 @@ export default function QuickGuideTab() {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [openOverride, setOpenOverride] = useState<Record<string, boolean>>({});
+  const [contact, setContact] = useState({ name: '', phone: '' });
+  const [view, setView] = useState<'checklist' | 'guide'>('checklist');
+  const [guideIdx, setGuideIdx] = useState<Record<string, number>>({});
+  const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) setChecked(JSON.parse(saved));
+      const savedContact = localStorage.getItem(CONTACT_KEY);
+      if (savedContact) setContact(JSON.parse(savedContact));
     } catch {
       // Ignore storage errors in private browsing
     }
@@ -161,19 +182,82 @@ export default function QuickGuideTab() {
     }
   };
 
-  const toggleItem = (key: string) => {
-    setChecked((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      persist(next);
+  const showToast = (msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 2600);
+  };
+
+  const setItem = (key: string, value: boolean) => {
+    const next = { ...checked, [key]: value };
+    setChecked(next);
+    persist(next);
+    if (value) {
+      try {
+        navigator.vibrate?.(15);
+      } catch {
+        // Vibration not supported
+      }
+      const phaseIdx = phaseKeys.findIndex((keys) => keys.includes(key));
+      if (phaseIdx >= 0 && phaseKeys[phaseIdx].every((k) => next[k])) {
+        showToast(`Stage complete: ${guide.actionSteps[phaseIdx].phase.replace(/^\d+\.\s*/, '')}`);
+      } else if (docKeys.includes(key) && docKeys.every((k) => next[k])) {
+        showToast('All documents ready');
+      }
+    }
+  };
+
+  const toggleItem = (key: string) => setItem(key, !checked[key]);
+
+  // "Guide me" mode: one card at a time (documents first, then each step).
+  const cards = [
+    { kind: 'docs' as const, label: 'Before you go', text: 'Gather these documents' },
+    ...guide.actionSteps.flatMap((phase) =>
+      phase.items.map((item) => ({
+        kind: 'step' as const,
+        label: phase.phase.replace(/^\d+\.\s*/, ''),
+        text: item,
+        key: `${guide.id}:step:${item}`,
+      })),
+    ),
+  ];
+  const firstOpenCard = cards.findIndex((c) =>
+    c.kind === 'docs' ? docKeys.some((k) => !checked[k]) : !checked[c.key],
+  );
+  const cardIdx = Math.min(guideIdx[guide.id] ?? Math.max(firstOpenCard, 0), cards.length - 1);
+  const card = cards[cardIdx];
+  const goCard = (i: number) => setGuideIdx((prev) => ({ ...prev, [guide.id]: Math.max(0, Math.min(i, cards.length - 1)) }));
+  const cardDone = (i: number) => {
+    const c = cards[i];
+    return c.kind === 'docs' ? docKeys.every((k) => checked[k]) : !!checked[c.key];
+  };
+  const doneAndNext = () => {
+    if (card.kind === 'step') setItem(card.key, true);
+    if (cardIdx < cards.length - 1) goCard(cardIdx + 1);
+  };
+
+  const contactKey = (i: number) => `${guide.id}:contact:${i}`;
+
+  const updateContact = (field: 'name' | 'phone', value: string) => {
+    setContact((prev) => {
+      const next = { ...prev, [field]: value };
+      try {
+        localStorage.setItem(CONTACT_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
       return next;
     });
   };
+  const contactLine = [contact.name.trim(), contact.phone.trim()].filter(Boolean).join(' · ');
+  const telHref = contact.phone.replace(/[^\d+]/g, '');
 
   const resetProgress = () => {
     const next = { ...checked };
     allKeys.forEach((k) => delete next[k]);
+    agencies.forEach((_, i) => delete next[contactKey(i)]);
     setChecked(next);
     setOpenOverride({});
+    setGuideIdx((prev) => ({ ...prev, [guide.id]: 0 }));
     persist(next);
   };
 
@@ -187,6 +271,7 @@ export default function QuickGuideTab() {
       '',
       '*Who to contact*',
       agencies.join(' → '),
+      ...(contactLine ? [`Mosque contact: ${contactLine}`] : []),
       '',
       '*Purification*',
       guide.purificationRule,
@@ -200,9 +285,6 @@ export default function QuickGuideTab() {
         '',
       ]),
       `Progress: ${doneCount}/${allKeys.length} (${percent}%)`,
-      '',
-      `_Source: ${guide.source} · ${guide.sourceRef} · Reviewed: ${guide.reviewedBy}_`,
-      `_${FOOTER_LINE}_`,
     ].join('\n');
 
   const handleCopyWhatsApp = async () => {
@@ -224,6 +306,14 @@ export default function QuickGuideTab() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  // Telegram share link: opens Telegram with the message ready; the user picks the chat.
+  // Telegram does not read WhatsApp's *bold* / _italic_ markers, so they are removed.
+  const handleSendTelegram = () => {
+    const plain = buildChecklistText().replace(/\*([^*\n]+)\*/g, '$1').replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g, '$1$2');
+    const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.origin)}&text=${encodeURIComponent(plain)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   // Save as PDF: prints from a hidden iframe; the user picks "Save as PDF" in the dialog.
   const handleSavePdf = () => {
     const box = (key: string) => (checked[key] ? '<span class="bx on">&#10003;</span>' : '<span class="bx"></span>');
@@ -242,7 +332,6 @@ ul{list-style:none;margin:0;padding:0}
 li{display:flex;gap:10px;align-items:flex-start;margin:6px 0;break-inside:avoid}
 .bx{flex:none;width:16px;height:16px;border:1.5px solid #56645F;border-radius:4px;margin-top:3px;text-align:center;font:700 12px/14px Arial}
 .bx.on{background:#1E4D3B;border-color:#1E4D3B;color:#fff}
-footer{margin-top:24px;padding-top:10px;border-top:1px solid #E3DDD0;font-size:12px;color:#56645F}
 </style></head><body>
 <div class="hd"><small>Kifayah &middot; Quick Guide</small><h1>${escHtml(guide.title)}</h1><p>Selangor &middot; ${escHtml(agencies.join(' → '))}</p></div>
 <div class="note"><b>Purification:</b> ${escHtml(guide.purificationRule)}</div>
@@ -256,7 +345,6 @@ ${guide.actionSteps
         .join('')}</ul>`,
   )
   .join('')}
-<footer>Source: ${escHtml(guide.source)} &middot; ${escHtml(guide.sourceRef)} &middot; Reviewed: ${escHtml(guide.reviewedBy)}<br>${escHtml(FOOTER_LINE)}</footer>
 </body></html>`;
     const frame = document.createElement('iframe');
     frame.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
@@ -273,6 +361,7 @@ ${guide.actionSteps
 
   return (
     <div className="space-y-5">
+      <style>{'@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
       {/* HERO: situation + progress */}
       <section className="rounded-3xl bg-sage text-linen p-5 space-y-4 shadow-sm" aria-live="polite">
         <div className="flex items-start justify-between gap-3">
@@ -283,6 +372,9 @@ ${guide.actionSteps
             <h2 className="font-serif text-2xl font-semibold leading-tight mt-1">{guide.title}</h2>
             <p className="inline-flex items-center gap-1 mt-2 text-sm text-linen/80">
               <MapPin className="w-4 h-4" /> Selangor
+            </p>
+            <p className="mt-2 text-base text-linen/90 leading-snug">
+              Take a breath. Follow the steps in order and tick them off as you go.
             </p>
           </div>
           <div className="relative w-[72px] h-[72px] shrink-0">
@@ -306,6 +398,16 @@ ${guide.actionSteps
             </span>
           </div>
         </div>
+
+        {CALL_LABEL[guide.id] && (
+          <a
+            href="tel:999"
+            className="w-full min-h-[48px] rounded-xl bg-terracotta text-linen text-base font-semibold flex items-center justify-center gap-2 px-3 text-center leading-tight hover:opacity-90 motion-safe:transition-opacity"
+          >
+            <Phone className="w-5 h-5 shrink-0" />
+            {CALL_LABEL[guide.id]}
+          </a>
+        )}
 
         <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Situation">
           {guides.map((g) => {
@@ -358,14 +460,30 @@ ${guide.actionSteps
         <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brass font-semibold">
           <Landmark className="w-4 h-4" /> Who to contact, in order
         </h3>
+        <p className="text-sm text-olive -mt-1">Tap each one once you have contacted them.</p>
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
           {agencies.map((a, i) => (
             <Fragment key={`${a}-${i}`}>
-              <li className="inline-flex items-center gap-2 rounded-full bg-brass-soft border border-brass/30 pl-1.5 pr-3 py-1 text-base text-ink">
-                <span className="w-6 h-6 rounded-full bg-brass text-linen font-mono text-xs font-semibold flex items-center justify-center">
-                  {i + 1}
-                </span>
-                {a}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => toggleItem(contactKey(i))}
+                  aria-pressed={!!checked[contactKey(i)]}
+                  className={`min-h-[40px] inline-flex items-center gap-2 rounded-full border pl-1.5 pr-3 py-1 text-base text-left motion-safe:transition-all motion-safe:duration-200 active:scale-[0.97] ${
+                    checked[contactKey(i)]
+                      ? 'bg-sage-soft border-sage/40 text-olive line-through'
+                      : 'bg-brass-soft border-brass/30 text-ink hover:border-brass'
+                  }`}
+                >
+                  <span
+                    className={`w-6 h-6 rounded-full text-linen font-mono text-xs font-semibold flex items-center justify-center ${
+                      checked[contactKey(i)] ? 'bg-sage' : 'bg-brass'
+                    }`}
+                  >
+                    {checked[contactKey(i)] ? <Check className="w-3.5 h-3.5" /> : i + 1}
+                  </span>
+                  {a}
+                </button>
               </li>
               {i < agencies.length - 1 && (
                 <span aria-hidden className="text-brass">
@@ -381,9 +499,126 @@ ${guide.actionSteps
         </div>
       </section>
 
-      {/* NEARBY: location-based places (OpenStreetMap) */}
-      <NearbyPlaces caseId={guide.id} />
+      {/* VIEW TOGGLE */}
+      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-parchment border border-stoneLine p-1" role="tablist" aria-label="View">
+        {([
+          { id: 'checklist', label: 'Full checklist', icon: ListChecks },
+          { id: 'guide', label: 'Guide me', icon: Footprints },
+        ] as const).map((v) => {
+          const Icon = v.icon;
+          const active = view === v.id;
+          return (
+            <button
+              key={v.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setView(v.id)}
+              className={`min-h-[48px] rounded-xl flex items-center justify-center gap-2 text-base font-semibold motion-safe:transition-all motion-safe:duration-200 ${
+                active ? 'bg-sage text-linen shadow-sm' : 'text-ink hover:bg-linen'
+              }`}
+            >
+              <Icon className="w-5 h-5" />
+              {v.label}
+            </button>
+          );
+        })}
+      </div>
 
+      {view === 'guide' && (
+        <section className="rounded-3xl bg-linen border-2 border-brass/60 p-5 space-y-4 shadow-sm" aria-live="polite">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-brass font-semibold">
+              Card {cardIdx + 1} of {cards.length} · {card.label}
+            </p>
+            {cardDone(cardIdx) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-sage-soft text-sage text-sm font-semibold px-2 py-0.5">
+                <Check className="w-4 h-4" /> Done
+              </span>
+            )}
+          </div>
+
+          <p key={`${guide.id}-${cardIdx}`} className="font-serif text-2xl leading-snug text-ink motion-safe:animate-[fadeIn_.25s_ease-out]">
+            {card.text}
+          </p>
+
+          {card.kind === 'docs' && (
+            <ul className="space-y-1.5">
+              {guide.documentsToPack.map((doc) => {
+                const key = `${guide.id}:doc:${doc}`;
+                const isDone = !!checked[key];
+                return (
+                  <li key={doc}>
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(key)}
+                      aria-pressed={isDone}
+                      className={`w-full min-h-[48px] flex items-start gap-3 text-left text-base rounded-xl px-2 py-2 motion-safe:transition-colors ${
+                        isDone ? 'bg-sage-soft' : 'bg-parchment hover:bg-brass-soft'
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                          isDone ? 'bg-sage border-sage text-linen' : 'border-olive/50 bg-linen'
+                        }`}
+                      >
+                        {isDone && <Check className="w-4 h-4" />}
+                      </span>
+                      <span className={`leading-snug ${isDone ? 'line-through text-olive' : 'text-ink'}`}>{doc}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => goCard(cardIdx - 1)}
+              disabled={cardIdx === 0}
+              aria-label="Previous card"
+              className="min-w-[48px] min-h-[52px] rounded-xl border border-stoneLine bg-parchment text-ink flex items-center justify-center disabled:opacity-40"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={doneAndNext}
+              className="flex-1 min-h-[52px] rounded-xl bg-sage text-linen text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-dark motion-safe:transition-colors"
+            >
+              {card.kind === 'docs'
+                ? 'Next step'
+                : cardIdx === cards.length - 1
+                  ? 'Mark done'
+                  : 'Done, next step'}
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-1.5" aria-label="Jump to a card">
+            {cards.map((c, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => goCard(i)}
+                aria-label={`Card ${i + 1}: ${c.text}`}
+                aria-current={i === cardIdx}
+                className="w-6 h-6 flex items-center justify-center"
+              >
+                <span
+                  className={`block rounded-full motion-safe:transition-all ${
+                    i === cardIdx ? 'w-3.5 h-3.5 bg-brass' : cardDone(i) ? 'w-2.5 h-2.5 bg-sage' : 'w-2.5 h-2.5 bg-stoneLine'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {view === 'checklist' && (
+      <>
       {/* DOCUMENTS: thumbnail cards */}
       <section className="space-y-3">
         <div className="flex items-baseline justify-between px-1">
@@ -523,6 +758,47 @@ ${guide.actionSteps
           })}
         </ol>
       </section>
+      </>
+      )}
+
+      {/* KARIAH CONTACT: saved on this device only */}
+      <section className="rounded-2xl bg-linen border border-stoneLine p-4 space-y-3">
+        <div>
+          <h3 className="font-serif text-xl font-semibold text-ink">Your local mosque contact</h3>
+          <p className="text-base text-olive mt-0.5">Save it now, while it is calm. Kept on this device only.</p>
+        </div>
+        <input
+          type="text"
+          value={contact.name}
+          onChange={(e) => updateContact('name', e.target.value)}
+          placeholder="Name or mosque, e.g. Al-Falah Mosque committee"
+          aria-label="Mosque contact name"
+          className="w-full min-h-[48px] rounded-xl border border-stoneLine bg-parchment px-3 text-base text-ink placeholder:text-olive/70"
+        />
+        <div className="flex gap-2">
+          <input
+            type="tel"
+            inputMode="tel"
+            value={contact.phone}
+            onChange={(e) => updateContact('phone', e.target.value)}
+            placeholder="Phone number"
+            aria-label="Mosque contact phone number"
+            className="flex-1 min-w-0 min-h-[48px] rounded-xl border border-stoneLine bg-parchment px-3 text-base text-ink placeholder:text-olive/70"
+          />
+          {telHref && (
+            <a
+              href={`tel:${telHref}`}
+              aria-label="Call saved mosque contact"
+              className="min-w-[48px] min-h-[48px] rounded-xl bg-sage text-linen flex items-center justify-center hover:bg-sage-dark motion-safe:transition-colors"
+            >
+              <Phone className="w-5 h-5" />
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* NEARBY: location-based places (OpenStreetMap) */}
+      <NearbyPlaces caseId={guide.id} />
 
       {/* SHARE: WhatsApp preview + PDF */}
       <section className="rounded-3xl bg-parchment border border-stoneLine p-4 space-y-4">
@@ -544,25 +820,35 @@ ${guide.actionSteps
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSendWhatsApp}
-          className="w-full min-h-[48px] rounded-xl bg-sage text-linen text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-dark motion-safe:transition-colors"
-        >
-          <MessageCircle className="w-5 h-5" />
-          Send via WhatsApp
-        </button>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleSendWhatsApp}
+            className="min-h-[48px] rounded-xl bg-sage text-linen text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-dark motion-safe:transition-colors"
+          >
+            <MessageCircle className="w-5 h-5" />
+            WhatsApp
+          </button>
+          <button
+            type="button"
+            onClick={handleSendTelegram}
+            className="min-h-[48px] rounded-xl bg-[#229ED9] text-white text-base font-semibold flex items-center justify-center gap-2 hover:opacity-90 motion-safe:transition-opacity"
+          >
+            <Send className="w-5 h-5" />
+            Telegram
+          </button>
+        </div>
         <button
           type="button"
           onClick={handleCopyWhatsApp}
           className="w-full min-h-[48px] rounded-xl border border-sage text-sage text-base font-semibold flex items-center justify-center gap-2 hover:bg-sage-soft motion-safe:transition-colors"
         >
           {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
-          {copied ? 'Copied. Paste it in WhatsApp' : 'Copy message'}
+          {copied ? 'Copied. Paste it in WhatsApp or Telegram' : 'Copy message'}
         </button>
         {copyFailed && (
           <p role="alert" className="text-base text-terracotta">
-            Could not copy automatically. Please use Send via WhatsApp or Save as PDF instead.
+            Could not copy automatically. Please use the WhatsApp or Telegram button, or Save as PDF, instead.
           </p>
         )}
 
@@ -598,9 +884,15 @@ ${guide.actionSteps
         </button>
       </section>
 
-      <p className="font-mono text-xs text-olive px-1">
-        Source: {guide.source} · {guide.sourceRef} · Reviewed: {guide.reviewedBy}
-      </p>
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 rounded-full bg-sage text-linen px-4 py-2.5 text-base font-semibold shadow-lg flex items-center gap-2 motion-safe:animate-[fadeIn_.2s_ease-out]"
+        >
+          <Check className="w-5 h-5" /> {toast}
+        </div>
+      )}
+
     </div>
   );
 }

@@ -50,7 +50,7 @@ const KINDS: Record<
   }
 > = {
   police: {
-    label: 'Balai Polis',
+    label: 'Police station',
     short: 'Police',
     icon: ShieldAlert,
     searches: [{ amenity: 'police' }],
@@ -58,7 +58,7 @@ const KINDS: Record<
     mapsQuery: 'balai polis',
   },
   hospital: {
-    label: 'Hospital / Klinik',
+    label: 'Hospital / Clinic',
     short: 'Hospital',
     icon: Hospital,
     searches: [{ amenity: 'hospital' }, { amenity: 'clinic' }],
@@ -66,16 +66,16 @@ const KINDS: Record<
     mapsQuery: 'hospital',
   },
   masjid: {
-    label: 'Masjid / Surau',
-    short: 'Masjid',
+    label: 'Mosque / Prayer hall',
+    short: 'Mosque',
     icon: Church,
     searches: [{ amenity: 'mosque' }, { q: 'surau' }],
     accept: /^(amenity\/place_of_worship|building\/mosque|landuse\/religious)$/,
     mapsQuery: 'masjid',
   },
   jpn: {
-    label: 'Pejabat JPN',
-    short: 'JPN',
+    label: 'National Registration office',
+    short: 'Registry',
     icon: Building2,
     searches: [{ q: 'Jabatan Pendaftaran Negara' }],
     accept: /^(office|amenity|building)\//,
@@ -92,7 +92,7 @@ const KINDS_BY_CASE: Record<CaseCategory, PlaceKind[]> = {
 // Default map centre when no location is shared: Shah Alam, Selangor.
 const SELANGOR_CENTRE = { lat: 3.0733, lon: 101.5185 };
 const RADIUS_M = 10000;
-const MAX_RESULTS = 5;
+const MAX_RESULTS = 2;
 
 type Coords = { lat: number; lon: number };
 type LocStatus = 'idle' | 'locating' | 'ok' | 'denied' | 'unavailable' | 'timeout' | 'insecure' | 'unsupported';
