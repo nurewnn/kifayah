@@ -19,6 +19,7 @@
 </p>
 
 <p>
+  <a href="https://kifayah-puce.vercel.app/"><img src="https://img.shields.io/badge/LIVE%20DEMO-KIFAYAH%20VERCEL-1E5242?style=for-the-badge" alt="Open Live Demo"></a>
   <a href="#judges-demo"><img src="https://img.shields.io/badge/EXPLORE-JUDGES%20DEMO-55705B?style=for-the-badge" alt="Explore the judges demo"></a>
   <a href="#run-locally"><img src="https://img.shields.io/badge/TRY-RUN%20LOCALLY-8A6938?style=for-the-badge" alt="Run locally"></a>
   <a href="https://github.com/nurewnn/kifayah"><img src="https://img.shields.io/badge/VIEW-SOURCE%20CODE-263A31?style=for-the-badge" alt="View source code"></a>
