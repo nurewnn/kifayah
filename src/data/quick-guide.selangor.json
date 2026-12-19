@@ -1,9 +1,9 @@
 {
   "state": "Selangor",
   "otherStates": [
-    "W.P. Kuala Lumpur (Coming Soon)",
+    "Kuala Lumpur (Coming Soon)",
     "Johor (Coming Soon)",
-    "Pulau Pinang (Coming Soon)",
+    "Penang (Coming Soon)",
     "Kelantan (Coming Soon)",
     "Perak (Coming Soon)",
     "Sabah & Sarawak (Coming Soon)"
@@ -12,120 +12,122 @@
     {
       "id": "natural-home",
       "title": "Natural Death at Home",
-      "malayTitle": "Kematian Biasa di Rumah (Selangor)",
-      "leadAgency": "Doctor (999/Clinic) → PDRM → Masjid Kariah (JAIS) → JPN",
-      "purificationRule": "Normal water mandi & kafan (family encouraged to assist with kariah).",
+      "malayTitle": "Natural death at home (Selangor)",
+      "leadAgency": "Doctor (999 / clinic) → Police → Local mosque → National Registration Department",
+      "purificationRule": "Normal washing with water and shrouding. Family members are encouraged to help the mosque team.",
       "documentsToPack": [
-        "Deceased's original MyKad",
-        "Informant / waris original MyKad + copy",
-        "Hospital / clinic medical book or chronic illness records",
-        "Doctor's Surat Pengesahan Kematian",
-        "Borang JPN.LM02 (Permit Mengubur from Balai Polis)"
+        "Deceased's original identity card (MyKad)",
+        "Informant's or next of kin's original identity card + a photocopy",
+        "Hospital or clinic medical book, or records of long-term illness",
+        "Doctor's death confirmation letter",
+        "Form JPN.LM02 (burial permit from the police station). Keep the blue copy"
       ],
       "actionSteps": [
         {
-          "phase": "1. Medical & Police (First Hours)",
+          "phase": "1. Confirm & Report (First Hours)",
           "items": [
-            "Call 999 or nearest clinic/hospital for official death confirmation letter.",
-            "Report to nearest Balai Polis with doctor's letter, both original MyKads, and medical book.",
-            "Collect Borang JPN.LM02 (Permit Mengubur)."
+            "Call 999 or the nearest clinic so a medical officer can confirm the death and give a death confirmation letter.",
+            "If the death was sudden or unexpected, the police may need a post-mortem first.",
+            "Report at the nearest police station with the doctor's letter, both original identity cards and the medical records.",
+            "Collect Form JPN.LM02 (burial permit) and keep the blue copy."
           ]
         },
         {
-          "phase": "2. Masjid Kariah & Burial (JAIS)",
+          "phase": "2. Local Mosque & Burial",
           "items": [
-            "Contact local masjid kariah / khairat kematian with JPN.LM02 ready.",
-            "Coordinate mandi, kafan, and solat jenazah (same-gender family/spouse may assist).",
-            "Hand a copy of Borang JPN.LM02 to the Penjaga Tanah Kubur."
+            "Contact your local mosque committee or death-benefit committee with Form JPN.LM02 ready.",
+            "Arrange the washing, shrouding and funeral prayer (family members or a spouse of the same gender may help).",
+            "At the cemetery, give a copy of Form JPN.LM02 to the cemetery caretaker."
           ]
         },
         {
-          "phase": "3. Official Registration (Within 7 Working Days)",
+          "phase": "3. Official Registration (Within 7 Days)",
           "items": [
-            "Bring JPN.LM02 and original MyKads to JPN to collect the free official Sijil Kematian."
+            "Bring the blue copy of Form JPN.LM02 and both original identity cards to any National Registration Department office for the free death certificate."
           ]
         }
       ],
-      "source": "MyGovernment, PDRM, JPN & Jabatan Mufti Selangor",
-      "sourceRef": "Borang JPN.LM02 & Garis Panduan Jenazah Selangor",
-      "reviewedBy": "Verified against MY official portals"
+      "source": "Malaysian Government Portal, Royal Malaysia Police, National Registration Department & Selangor Mufti Department",
+      "sourceRef": "Form JPN.LM02 & Selangor funeral management guidelines",
+      "reviewedBy": "Verified against Malaysian official portals"
     },
     {
       "id": "infectious-covid",
       "title": "Infectious Disease",
-      "malayTitle": "Penyakit Berjangkit · SOP Hospital KKM",
-      "leadAgency": "Hospital & Ministry of Health (KKM) → JPN",
-      "purificationRule": "No water mandi · Tayammum over outermost sealed body bag · Never open bag/coffin.",
+      "malayTitle": "Infectious disease · Ministry of Health hospital procedure",
+      "leadAgency": "Hospital & Ministry of Health → National Registration Department",
+      "purificationRule": "No washing with water. Dry ablution is done over the outer sealed body bag. Never open the bag or coffin.",
       "documentsToPack": [
-        "Deceased's MyKad & hospital admission records",
-        "Waris original MyKad",
-        "Hospital death certification & release permit (no Balai Polis needed for standard hospital death)"
+        "Deceased's identity card (MyKad) & hospital admission records",
+        "Next of kin's original identity card",
+        "Hospital death confirmation & Form JPN.LM02 (issued by the hospital, so no police station visit is needed)"
       ],
       "actionSteps": [
         {
-          "phase": "1. Hospital Containment (KKM SOP)",
+          "phase": "1. Hospital Procedure (Ministry of Health)",
           "items": [
-            "Do NOT request to bring a confirmed infectious body home for water washing.",
-            "Allow trained hospital/religious officers to perform tayammum over the outer body bag.",
-            "Ensure family members do not open the sealed bag or coffin."
+            "Follow the hospital's current Ministry of Health procedure. Do not ask to bring the body home for washing.",
+            "Let trained hospital or religious officers perform dry ablution over the outer body bag.",
+            "Make sure family members do not open the sealed bag or coffin."
           ]
         },
         {
-          "phase": "2. Solat Jenazah & Burial",
+          "phase": "2. Funeral Prayer & Burial",
           "items": [
-            "Coordinate burial transport with hospital mortuary & health inspectorate.",
-            "Perform solat jenazah (distant relatives may perform solat jenazah ghaib)."
+            "Arrange transport to the cemetery with the hospital mortuary and the health inspectors.",
+            "Perform the funeral prayer (relatives who are far away may pray the funeral prayer in absence)."
           ]
         },
         {
-          "phase": "3. Official Registration (Within 7 Working Days)",
+          "phase": "3. Official Registration (Within 7 Days)",
           "items": [
-            "Register at JPN with hospital death documents to obtain the official Sijil Kematian."
+            "Ask the hospital whether it has registered the death. If not, bring the blue copy of Form JPN.LM02 and the identity cards to the National Registration Department for the death certificate."
           ]
         }
       ],
-      "source": "Kementerian Kesihatan Malaysia (KKM) & Pejabat Mufti WP",
-      "sourceRef": "SOP Pengurusan Jenazah COVID-19 & HMI",
-      "reviewedBy": "Verified against KKM & Mufti WP"
+      "source": "Ministry of Health Malaysia & Federal Territory Mufti Office",
+      "sourceRef": "COVID-19 funeral management procedure & Muslim hospital funeral procedure",
+      "reviewedBy": "Verified against Ministry of Health & Federal Territory Mufti Office"
     },
     {
       "id": "fire-rentung",
       "title": "Death Caused by Fire",
-      "malayTitle": "Kematian Kebakaran · Unit Forensik Hospital",
-      "leadAgency": "Bomba & PDRM → Hospital Forensic Unit → Masjid Kariah → JPN",
-      "purificationRule": "Tayammum replaces water mandi if deep burns risk detaching skin/flesh (confirm with ustaz).",
+      "malayTitle": "Death caused by fire · Hospital forensic unit",
+      "leadAgency": "Fire and Rescue Department & Police → Hospital Forensic Unit → Local mosque → National Registration Department",
+      "purificationRule": "Dry ablution replaces washing with water if deep burns could make the skin come away (confirm with a religious teacher).",
       "documentsToPack": [
-        "Deceased's MyKad (if recovered) or family birth/marriage proof",
-        "Immediate family MyKads for DNA reference sampling",
-        "PDRM Police Report & Investigating Officer (IO) contact",
-        "Forensic release form & burial permit (issued after post-mortem + DNA match)"
+        "Deceased's identity card (if recovered), or the family's birth or marriage certificates",
+        "Close family members' identity cards for DNA sampling",
+        "Police report & the investigating officer's contact",
+        "Forensic release form & burial permit (issued after the post-mortem and DNA match)"
       ],
       "actionSteps": [
         {
           "phase": "1. Scene & Forensic Transfer",
           "items": [
-            "Allow Bomba and PDRM to transfer the remains to the Hospital Forensic Unit.",
-            "Appoint one family point person to liaise with the Police Investigating Officer (IO)."
+            "Let the Fire and Rescue Department and the police move the remains to the Hospital Forensic Unit.",
+            "Choose one family member to keep in touch with the police investigating officer."
           ]
         },
         {
           "phase": "2. Identification & Release",
           "items": [
-            "Provide immediate family DNA reference samples promptly.",
-            "Inform the kariah that release depends on post-mortem and DNA confirmation (may take days)."
+            "Give DNA samples from close family members as soon as you are asked.",
+            "Tell the mosque team that release may take several days (post-mortem + DNA match). This is normal, not a delay you caused."
           ]
         },
         {
-          "phase": "3. Claim, Rites & Registration",
+          "phase": "3. Claim, Funeral & Registration",
           "items": [
-            "Claim remains at the Forensic Unit once PDRM and forensic clearance are issued.",
-            "Confirm tayammum vs. mandi with hospital religious officer / ustaz, complete solat jenazah and burial, and register at JPN."
+            "Claim the remains at the Forensic Unit once the police and forensic team give clearance.",
+            "Confirm dry ablution or washing with the hospital religious officer or a religious teacher.",
+            "Complete the funeral prayer and burial, then register the death at the National Registration Department."
           ]
         }
       ],
-      "source": "MOH Forensic Guide, PDRM & Pejabat Mufti Wilayah Persekutuan",
-      "sourceRef": "Bedah Siasat Kes Kebakaran & Al-Kafi Jenazah Rentung",
-      "reviewedBy": "Verified against MOH & Mufti WP"
+      "source": "Ministry of Health forensic guide, Royal Malaysia Police & Federal Territory Mufti Office",
+      "sourceRef": "Post-mortem in fire cases & Federal Territory Mufti guidance on badly burned bodies",
+      "reviewedBy": "Verified against Ministry of Health & Federal Territory Mufti Office"
     }
   ]
 }
